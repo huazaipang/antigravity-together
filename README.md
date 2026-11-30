@@ -15,6 +15,26 @@
    - 只读监听本机会话日志统计今日 Token 用量，并通过宿主 CDP 实时读取 Gemini 5h / 1周额度。
    - 支持 4 套互动音效、多页水晶气泡、拖拽吸附与**跨模块联动通知**（换肤、开关套件或保存备份时，桌宠同步弹出祝贺气泡）。
 
+## 实机演示截图
+
+### 开始总览（Win10 极简亮白 / Win10 未来暗黑双模式）
+
+| Win10 极简亮白模式 | Win10 未来暗黑模式 |
+| :---: | :---: |
+| ![开始总览 · 亮白模式](docs/screenshots/overview-light.png) | ![开始总览 · 暗黑模式](docs/screenshots/overview-dark.png) |
+
+### 磁贴皮肤工坊（Metro Atelier · 所见即所得实时仿真）
+
+![磁贴皮肤工坊](docs/screenshots/theme-studio.png)
+
+### 星语桌宠挂件控制台（Gemini 额度读取 · 语音与宿主绑定）
+
+![星语桌宠挂件控制台](docs/screenshots/pet-companion.png)
+
+### 能力套件馆（Antigravity Hub · 一键无损热插拔）
+
+![能力套件 · 一键热插拔](docs/screenshots/hub-suites.png)
+
 ## 快速启动
 
 ### 桌面快捷方式（推荐）
