@@ -1,0 +1,278 @@
+/* @title 弹窗、设置界面、提示气泡与菜单浮层 | @desc 为设置对话框、悬停提示与下拉菜单应用完整配色与高对比度文本层次 | @locked false */
+html.agy-metro-active body :is(
+  [data-base-ui-portal] > [role="presentation"],
+  [data-radix-popper-content-wrapper],
+  [role="presentation"][data-side][data-align]
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active body :is(
+  [role="dialog"],
+  [role="menu"],
+  [role="listbox"],
+  menu,
+  [popover],
+  :popover-open,
+  [data-radix-menu-content],
+  [data-side][data-align],
+  [data-agy-metro-popover],
+  .surface-glass,
+  .surface-opaque,
+  .agy-fastpick,
+  .quick-input-widget,
+  .context-view,
+  .monaco-menu-container,
+  [data-context-menu],
+  [data-agy-metro-topbar] :is([role="menu"], menu, [data-agy-metro-popover])
+):not(.surface-composer-card):not(.agy-takeover-card):not(.agy-user-bubble):not([role="presentation"]):not(:empty):not([data-state="closed"]):not([data-closed]):not([data-ending-style]):not([aria-hidden="true"]):not([hidden]) {
+  --background: var(--metro-popover-bg) !important;
+  --foreground: var(--metro-text-primary) !important;
+  --card: var(--metro-tile-bg) !important;
+  --card-foreground: var(--metro-text-primary) !important;
+  --popover: var(--metro-popover-bg) !important;
+  --popover-foreground: var(--metro-text-primary) !important;
+  --muted: var(--metro-tile-hover-bg) !important;
+  --muted-foreground: var(--metro-text-secondary) !important;
+  --secondary: var(--metro-tile-hover-bg) !important;
+  --secondary-foreground: var(--metro-text-primary) !important;
+  --sidebar: var(--metro-sidebar-bg) !important;
+  --sidebar-foreground: var(--metro-text-primary) !important;
+  --primary: var(--metro-tile-1) !important;
+  --primary-foreground: var(--metro-text-on-accent) !important;
+  --border: var(--metro-border-subtle) !important;
+  --ring: var(--metro-tile-1) !important;
+
+  background: var(--metro-popover-bg) !important;
+  background-color: var(--metro-popover-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--metro-text-primary) !important;
+  border: 1px solid var(--metro-border-strong) !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow:
+    inset 0 2px 0 var(--metro-tile-1),
+    0 6px 16px rgba(0, 0, 0, 0.20) !important;
+}
+
+html.agy-metro-active[data-agy-metro-mode="light"] body :is(
+  [role="dialog"],
+  [role="menu"],
+  [role="listbox"],
+  menu,
+  [popover],
+  :popover-open,
+  [data-radix-menu-content],
+  [data-side][data-align],
+  [data-agy-metro-popover],
+  .surface-glass,
+  .surface-opaque,
+  .agy-fastpick,
+  .quick-input-widget,
+  .context-view,
+  .monaco-menu-container,
+  [data-context-menu]
+):not(.surface-composer-card):not(.agy-takeover-card):not(.agy-user-bubble):not([role="presentation"]):not(:empty):not([data-state="closed"]):not([data-closed]):not([data-ending-style]):not([aria-hidden="true"]):not([hidden]) {
+  box-shadow:
+    inset 0 2px 0 var(--metro-tile-1),
+    0 6px 16px rgba(20, 24, 32, 0.12) !important;
+}
+
+/* Compact tooltips (Radix + react-tooltip) */
+html.agy-metro-active body :is(
+  [role="tooltip"],
+  .compact-tooltip,
+  .reactTooltipComponenttooltip,
+  .reactTooltipComponentdark,
+  .reactTooltipComponentlight
+):not([role="presentation"]):not([data-state="closed"]):not([data-closed]):not([data-ending-style]):not([aria-hidden="true"]):not([hidden]) {
+  background: var(--metro-popover-bg) !important;
+  background-color: var(--metro-popover-bg) !important;
+  color: var(--metro-text-primary) !important;
+  border: 1px solid var(--metro-border-strong) !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow: var(--nux-chip-shadow) !important;
+  backdrop-filter: none !important;
+}
+
+html.agy-metro-active body :is([role="tooltip"], .compact-tooltip, .reactTooltipComponenttooltip, .reactTooltipComponentdark, .reactTooltipComponentlight) :is(*, span, div, p, strong, kbd) {
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active body :is(.reactTooltipCorearrow, .reactTooltipComponentarrow) {
+  background: var(--metro-popover-bg) !important;
+  background-color: var(--metro-popover-bg) !important;
+}
+
+/* Descendant text & option states inside menus, listboxes, and popovers */
+html.agy-metro-active body :is([role="menu"], [role="listbox"], menu, [popover], :popover-open, [data-radix-menu-content], [data-side][data-align]:not([role="presentation"]), [data-agy-metro-popover]):not([data-closed]):not([data-ending-style]) :is(h1, h2, h3, h4, strong, label, button, a, li, [role="menuitem"], [role="option"], span, div, p):not([data-agy-metro-dialog-primary="true"]) {
+  color: var(--metro-text-primary);
+}
+
+html.agy-metro-active body :is([role="menu"], [role="listbox"], menu, [popover], :popover-open, [data-radix-menu-content], [data-side][data-align]:not([role="presentation"]), [data-agy-metro-popover]):not([data-closed]):not([data-ending-style]) :is(.text-muted-foreground, [class*="text-muted"], small) {
+  color: var(--metro-text-secondary) !important;
+}
+
+html.agy-metro-active body :is([role="menu"], [role="listbox"], menu, [popover], :popover-open, [data-radix-menu-content], [data-agy-metro-popover]) :is([role="menuitem"], [role="option"], button, li):is(:hover, [data-highlighted], [data-highlighted="true"], [data-focus]):not(:disabled) {
+  background-color: var(--metro-tile-hover-bg) !important;
+  color: var(--metro-text-primary) !important;
+  box-shadow: inset 3px 0 0 var(--metro-tile-1) !important;
+}
+
+html.agy-metro-active body :is([role="menu"], [role="listbox"], menu, [popover], :popover-open, [data-radix-menu-content], [data-agy-metro-popover]) :is([role="menuitem"], [role="option"], button, li):is([aria-selected="true"], [data-selected="true"], [aria-checked="true"], [data-state="checked"]) {
+  background-color: var(--metro-tile-hover-bg) !important;
+  color: var(--metro-text-primary) !important;
+  box-shadow: inset 3px 0 0 var(--metro-tile-1) !important;
+}
+
+html.agy-metro-active body :is([data-agy-metro-popover], [role="menu"], [role="listbox"]) :is(button, a, li, [role="menuitem"], [role="option"]) {
+  border-radius: var(--metro-radius) !important;
+}
+
+/* Dialog navigation & body controls */
+html.agy-metro-active [data-agy-metro-dialog] [data-agy-metro-dialog-nav],
+html.agy-metro-active [role="dialog"] :is(aside, nav, [role="navigation"], .dlg-nav) {
+  background: var(--metro-sidebar-bg) !important;
+  border-right: 1px solid var(--metro-border-subtle) !important;
+  border-radius: var(--metro-radius) !important;
+}
+
+html.agy-metro-active [data-agy-metro-dialog-nav] :is(div, nav, [class*="bg-"]):not([data-agy-metro-dialog-active]),
+html.agy-metro-active [role="dialog"] .dlg-nav :is(div, nav, [class*="bg-"]):not([data-agy-metro-dialog-active]) {
+  background: transparent !important;
+}
+
+html.agy-metro-active [data-agy-metro-dialog-nav] :is(button, a):not([data-agy-metro-dialog-active]) {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  color: var(--metro-text-primary) !important;
+  text-align: left !important;
+  border: 0 !important;
+}
+
+html.agy-metro-active [data-agy-metro-dialog-nav] :is(button, a):not([data-agy-metro-dialog-active]):hover {
+  background: var(--metro-tile-hover-bg) !important;
+  box-shadow: inset 3px 0 0 var(--metro-tile-1) !important;
+}
+
+html.agy-metro-active [data-agy-metro-dialog-nav] [data-agy-metro-dialog-active] {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html.agy-metro-active [data-agy-metro-dialog-main],
+html.agy-metro-active [role="dialog"] .dlg-body {
+  background: var(--metro-popover-bg) !important;
+}
+
+html.agy-metro-active [data-agy-metro-dialog-main] :is(div, section):not([class*="border"]):not([data-state="active"]):not([aria-selected="true"]):not([role="slider"]):not([data-orientation]) {
+  background-color: transparent !important;
+}
+
+html.agy-metro-active [role="dialog"] :is(div, section, article, aside)[class*="border"] {
+  background-color: var(--metro-tile-bg) !important;
+  border-color: var(--metro-border-subtle) !important;
+}
+
+html.agy-metro-active [data-agy-metro-dialog-main] :is(select, [role="combobox"], button[class*="border"], button[class*="bg-"]):not([aria-pressed="true"]):not([data-state="active"]):not([data-state="checked"]):not([aria-selected="true"]):not([data-agy-metro-dialog-primary="true"]) {
+  background-color: var(--metro-tile-hover-bg) !important;
+  color: var(--metro-text-primary) !important;
+  border-color: var(--metro-border-subtle) !important;
+}
+
+html.agy-metro-active [role="dialog"] :is(
+  button[type="submit"],
+  button[class*="bg-primary"],
+  button[class*="bg-blue"],
+  button[class*="bg-indigo"],
+  button[class*="bg-violet"],
+  button[class*="bg-black"],
+  button[class*="bg-foreground"],
+  [data-agy-metro-dialog-primary="true"]
+) {
+  background-color: var(--metro-tile-1) !important;
+  color: var(--metro-text-on-accent) !important;
+  border: 1px solid var(--metro-tile-1) !important;
+}
+
+html.agy-metro-active [role="dialog"] :is(
+  button[type="submit"],
+  button[class*="bg-primary"],
+  button[class*="bg-blue"],
+  button[class*="bg-indigo"],
+  button[class*="bg-violet"],
+  button[class*="bg-black"],
+  button[class*="bg-foreground"],
+  [data-agy-metro-dialog-primary="true"]
+) * {
+  color: var(--metro-text-on-accent) !important;
+}
+
+html.agy-metro-active [role="dialog"] :is(button[class*="bg-destructive"], button[class*="bg-red"]) {
+  background-color: var(--metro-tile-2) !important;
+  color: var(--metro-text-on-accent) !important;
+  border: 1px solid var(--metro-tile-2) !important;
+}
+
+html.agy-metro-active [role="dialog"] :is(button[class*="bg-destructive"], button[class*="bg-red"]) * {
+  color: var(--metro-text-on-accent) !important;
+}
+
+html.agy-metro-active [role="dialog"] :is(
+  [data-agy-metro-dialog-active],
+  [aria-selected="true"],
+  [aria-current="true"],
+  [aria-current="page"],
+  [data-state="active"],
+  [data-state="checked"],
+  [data-state="on"],
+  [aria-pressed="true"],
+  [aria-checked="true"]
+) {
+  background: var(--metro-tile-1) !important;
+  color: var(--metro-text-on-accent) !important;
+  border-color: var(--metro-tile-1) !important;
+}
+
+html.agy-metro-active [role="dialog"] :is(
+  [data-agy-metro-dialog-active],
+  [aria-selected="true"],
+  [aria-current="true"],
+  [aria-current="page"],
+  [data-state="active"],
+  [data-state="checked"],
+  [data-state="on"],
+  [aria-pressed="true"],
+  [aria-checked="true"]
+) * {
+  color: var(--metro-text-on-accent) !important;
+}
+
+html.agy-metro-active [role="dialog"] input[type="range"] {
+  accent-color: var(--metro-tile-1) !important;
+}
+
+html.agy-metro-active [role="dialog"] [role="slider"] {
+  background-color: var(--metro-tile-1) !important;
+  border: 2px solid var(--metro-tile-1) !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active [role="dialog"] [data-orientation="horizontal"] > span > span {
+  background-color: var(--metro-tile-1) !important;
+}
+
+html.agy-metro-active [role="dialog"] input[type="range"]::-webkit-slider-thumb {
+  background-color: var(--metro-tile-1) !important;
+  border-color: var(--metro-tile-1) !important;
+  border-radius: var(--metro-radius) !important;
+}
+
+html.agy-metro-active[data-agy-metro-mode="light"] :is([role="dialog"], [role="tooltip"], [data-side][data-align]:not([role="presentation"]), [data-agy-metro-popover]):not([data-closed]):not([data-ending-style]) :is(h1, h2, h3, h4, strong, label) {
+  color: var(--metro-text-primary);
+}

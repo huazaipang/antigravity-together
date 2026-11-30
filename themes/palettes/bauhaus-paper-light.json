@@ -1,0 +1,29 @@
+{
+  "id": "bauhaus-paper-light",
+  "name": "包豪斯米白画册",
+  "subtitle": "美术纸暖白底 + 包豪斯蓝 / 镉橙红 / 柠檬芥黄 / 孔雀青",
+  "mode": "light",
+  "author": "Metro Atelier",
+  "colors": {
+    "canvasBg": "#F4F1EA",
+    "sidebarBg": "#E7E3D8",
+    "headerBg": "#ECE8DF",
+    "tileBg": "#FBF9F4",
+    "tileHoverBg": "#EFEBE1",
+    "tileActiveBg": "#1860A8",
+    "composerBg": "#FBF9F4",
+    "popoverBg": "#FDFBF7",
+    "textPrimary": "#181A1F",
+    "textSecondary": "#484D57",
+    "textMuted": "#6E7480",
+    "textOnAccent": "#FBF9F4",
+    "borderSubtle": "rgba(24, 26, 31, 0.14)",
+    "borderStrong": "rgba(24, 26, 31, 0.30)",
+    "revealBorder": "rgba(24, 26, 31, 0.50)",
+    "tile1": "#1860A8",
+    "tile2": "#D94E2A",
+    "tile3": "#D49B1A",
+    "tile4": "#1F7F79",
+    "tile5": "#3D434D"
+  }
+}

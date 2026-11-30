@@ -1,0 +1,232 @@
+/* @title 侧边栏磁贴矩阵 | @desc 去灰色圆底与滚动渐隐遮罩，将左侧边栏重塑为干净直角 Metro 磁贴 | @locked false */
+html.agy-metro-active [data-agy-metro-sidebar] {
+  background-color: var(--metro-sidebar-bg) !important;
+  background-image: none !important;
+  border-right: 1px solid var(--metro-border-subtle) !important;
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active :is(.agy-sidebar-row, [data-testid="conversation-row-history"]) :is(.agy-row-actions, .agy-row-shortcut-badge)::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] :is([data-agy-metro-fade], [class*="bg-gradient-to-"], [class*="bg-linear-to-"]) {
+  background: none !important;
+  background-image: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] :is([data-agy-metro-sticky-header], [class*="sticky"]) {
+  background-color: var(--metro-sidebar-bg) !important;
+  background-image: none !important;
+  z-index: 4 !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-idx="1"] {
+  --metro-tile-accent: var(--metro-tile-1);
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-idx="2"] {
+  --metro-tile-accent: var(--metro-tile-2);
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-idx="3"] {
+  --metro-tile-accent: var(--metro-tile-3);
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-idx="4"] {
+  --metro-tile-accent: var(--metro-tile-4);
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-idx="5"] {
+  --metro-tile-accent: var(--metro-tile-5);
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-hero-tile] {
+  background-color: var(--metro-tile-1) !important;
+  color: var(--metro-text-on-accent) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding-left: 10px !important;
+  padding-right: 8px !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 0 0 1px var(--metro-border-strong) !important;
+  margin-bottom: 6px !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-hero-tile] :is(*, span, div, p, svg) {
+  color: var(--metro-text-on-accent) !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-utility]:not([data-agy-metro-active-tile]):not([data-selected="true"]) {
+  background-color: transparent !important;
+  color: var(--metro-text-primary) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding-left: 10px !important;
+  padding-right: 8px !important;
+  border-radius: var(--metro-radius) !important;
+  margin: 1px 0 !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-utility]:not([data-agy-metro-active-tile]):not([data-selected="true"]) :is(span, div, p, strong, small) {
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-settings-row] {
+  background-color: var(--metro-sidebar-bg) !important;
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--metro-border-strong) !important;
+  margin-top: 0 !important;
+  padding-top: 8px !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] :is([data-agy-metro-group], [data-testid="project-header"]) {
+  background-color: transparent !important;
+  color: var(--metro-text-primary) !important;
+  font-weight: 600;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow: inset 3px 0 0 var(--metro-tile-accent, var(--metro-tile-1)) !important;
+  padding-left: 10px !important;
+  padding-right: 8px !important;
+  margin-top: 10px !important;
+  margin-bottom: 3px !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] :is([data-agy-metro-group], [data-testid="project-header"]):hover {
+  background-color: var(--metro-tile-hover-bg) !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] :is([data-agy-metro-group], [data-testid="project-header"]) :is(*, span, div, p, svg) {
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is([data-agy-metro-tile], .agy-sidebar-row):not([data-agy-metro-active-tile]):not([data-selected="true"]) {
+  background-color: var(--metro-tile-bg) !important;
+  --row-bg: var(--metro-tile-bg) !important;
+  color: var(--metro-text-primary) !important;
+  border: 0 !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow:
+    inset var(--metro-stripe) 0 0 var(--metro-tile-accent, var(--metro-tile-1)),
+    inset 0 0 0 1px var(--metro-border-subtle) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 3px 0 !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is([data-agy-metro-tile], .agy-sidebar-row):not(.agy-sidebar-row) {
+  padding-left: 10px !important;
+  padding-right: 8px !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is([data-agy-metro-tile], .agy-sidebar-row):not([data-agy-metro-active-tile]):not([data-selected="true"]) > a.absolute {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is([data-agy-metro-tile], .agy-sidebar-row):not([data-agy-metro-active-tile]):not([data-selected="true"]):hover {
+  background-color: var(--metro-tile-hover-bg) !important;
+  --row-bg: var(--metro-tile-hover-bg) !important;
+  box-shadow:
+    inset var(--metro-stripe) 0 0 var(--metro-tile-accent, var(--metro-tile-1)),
+    inset 0 0 0 1px var(--metro-reveal-border) !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is([data-agy-metro-tile], .agy-sidebar-row):not([data-agy-metro-active-tile]):not([data-selected="true"]) :is(span, div, p, strong, small) {
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is([data-agy-metro-tile], .agy-sidebar-row):not([data-agy-metro-active-tile]):not([data-selected="true"]) .agy-row-status :is(span, svg) {
+  color: var(--metro-text-secondary) !important;
+  opacity: 0.85 !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is([data-agy-metro-active-tile], .agy-sidebar-row[data-selected="true"]) {
+  background-color: var(--metro-tile-active-bg) !important;
+  --row-bg: var(--metro-tile-active-bg) !important;
+  color: var(--metro-text-on-accent) !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--metro-reveal-border) !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is([data-agy-metro-active-tile], .agy-sidebar-row[data-selected="true"]) > a.absolute {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is([data-agy-metro-active-tile], .agy-sidebar-row[data-selected="true"]) :is(*, span, div, p, strong, small, svg, button) {
+  color: var(--metro-text-on-accent) !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is(.agy-row-actions, [data-agy-metro-row-actions]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] .agy-row-actions button,
+html.agy-metro-active body [data-agy-metro-sidebar] [data-agy-metro-row-actions] button {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is(.agy-sidebar-row, [data-agy-metro-tile], [data-agy-metro-row-wrap]):hover :is(.agy-row-actions, [data-agy-metro-row-actions]),
+html.agy-metro-active body [data-agy-metro-sidebar] :is(.agy-row-actions, [data-agy-metro-row-actions]):hover {
+  background: var(--metro-tile-hover-bg) !important;
+  background-color: var(--metro-tile-hover-bg) !important;
+  padding-left: 6px !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is(.agy-row-actions, [data-agy-metro-row-actions]) :is(button, svg) {
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is(.agy-row-actions, [data-agy-metro-row-actions]) button:hover {
+  background-color: var(--metro-border-subtle) !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is(.agy-sidebar-row[data-selected="true"], [data-agy-metro-active-tile], [data-agy-metro-row-wrap][data-agy-metro-row-active="true"]):hover :is(.agy-row-actions, [data-agy-metro-row-actions]),
+html.agy-metro-active body [data-agy-metro-sidebar] :is(.agy-sidebar-row[data-selected="true"], [data-agy-metro-active-tile]) :is(.agy-row-actions, [data-agy-metro-row-actions]) {
+  background: var(--metro-tile-active-bg) !important;
+  background-color: var(--metro-tile-active-bg) !important;
+  padding-left: 6px !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is(.agy-sidebar-row[data-selected="true"], [data-agy-metro-active-tile], [data-agy-metro-row-wrap][data-agy-metro-row-active="true"]) :is(.agy-row-actions, [data-agy-metro-row-actions]) :is(button, svg) {
+  color: var(--metro-text-on-accent) !important;
+}
+
+html.agy-metro-active body [data-agy-metro-sidebar] :is(.agy-sidebar-row[data-selected="true"], [data-agy-metro-active-tile], [data-agy-metro-row-wrap][data-agy-metro-row-active="true"]) :is(.agy-row-actions, [data-agy-metro-row-actions]) button:hover {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+html.agy-metro-active [data-agy-metro-sidebar] :is([data-agy-metro-tile], [data-agy-metro-active-tile], .agy-sidebar-row) :is(div, span, button) {
+  backdrop-filter: none !important;
+  filter: none !important;
+}

@@ -1,0 +1,29 @@
+{
+  "id": "monet-waterlilies-light",
+  "name": "莫奈睡莲晨光",
+  "subtitle": "画布瓷白底 + 睡莲青蓝 / 池柳绿 / 紫藤 / 晨光珊瑚",
+  "mode": "light",
+  "author": "Metro Atelier",
+  "colors": {
+    "canvasBg": "#F2F5F4",
+    "sidebarBg": "#E4ECEB",
+    "headerBg": "#EAF0EF",
+    "tileBg": "#FAFDFC",
+    "tileHoverBg": "#EBF3F1",
+    "tileActiveBg": "#3A6F8F",
+    "composerBg": "#FAFDFC",
+    "popoverBg": "#FCFDFD",
+    "textPrimary": "#1C2626",
+    "textSecondary": "#465656",
+    "textMuted": "#6A7B7A",
+    "textOnAccent": "#FAFDFC",
+    "borderSubtle": "rgba(28, 38, 38, 0.13)",
+    "borderStrong": "rgba(28, 38, 38, 0.28)",
+    "revealBorder": "rgba(28, 38, 38, 0.46)",
+    "tile1": "#3A6F8F",
+    "tile2": "#4B8370",
+    "tile3": "#C9973E",
+    "tile4": "#C96A6B",
+    "tile5": "#7A6396"
+  }
+}

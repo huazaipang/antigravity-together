@@ -1,0 +1,29 @@
+{
+  "id": "kyoto-washi-light",
+  "name": "京都和纸朱印",
+  "subtitle": "宣纸米白底 + 鸟居朱红 / 浅葱青 / 抹茶绿 / 芥子金",
+  "mode": "light",
+  "author": "Metro Atelier",
+  "colors": {
+    "canvasBg": "#F5F0E6",
+    "sidebarBg": "#EAE2D3",
+    "headerBg": "#EFE8DB",
+    "tileBg": "#FCF9F2",
+    "tileHoverBg": "#F1E9DA",
+    "tileActiveBg": "#C34232",
+    "composerBg": "#FCF9F2",
+    "popoverBg": "#FDFBF6",
+    "textPrimary": "#221E1B",
+    "textSecondary": "#524A42",
+    "textMuted": "#7A7066",
+    "textOnAccent": "#FCF9F2",
+    "borderSubtle": "rgba(34, 30, 27, 0.13)",
+    "borderStrong": "rgba(34, 30, 27, 0.28)",
+    "revealBorder": "rgba(34, 30, 27, 0.48)",
+    "tile1": "#C34232",
+    "tile2": "#2E6F7D",
+    "tile3": "#C48F2D",
+    "tile4": "#5A7D4C",
+    "tile5": "#6C526E"
+  }
+}

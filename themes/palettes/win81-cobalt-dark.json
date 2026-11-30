@@ -1,0 +1,30 @@
+{
+  "id": "win81-cobalt-dark",
+  "name": "Win8.1 经典钴蓝",
+  "subtitle": "经典开始屏幕深钴底 · 冰蓝光幕与锐利磁贴",
+  "mode": "dark",
+  "category": "modern",
+  "author": "Fluent Metro",
+  "colors": {
+    "canvasBg": "#091529",
+    "sidebarBg": "#0D1E3A",
+    "headerBg": "#0B1931",
+    "tileBg": "#12274A",
+    "tileHoverBg": "#18335E",
+    "tileActiveBg": "#0078D4",
+    "composerBg": "#0F2242",
+    "popoverBg": "#102446",
+    "textPrimary": "#F0F6FF",
+    "textSecondary": "#B6CAE6",
+    "textMuted": "#7E9BC2",
+    "textOnAccent": "#FFFFFF",
+    "borderSubtle": "rgba(147, 197, 253, 0.14)",
+    "borderStrong": "rgba(56, 189, 248, 0.34)",
+    "revealBorder": "rgba(0, 188, 242, 0.65)",
+    "tile1": "#0078D4",
+    "tile2": "#00BCF2",
+    "tile3": "#00B294",
+    "tile4": "#2D89EF",
+    "tile5": "#5C6BC0"
+  }
+}

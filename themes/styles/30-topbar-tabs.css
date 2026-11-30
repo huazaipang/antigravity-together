@@ -1,0 +1,106 @@
+/* @title 顶部命令栏与页签 | @desc 统一最顶部菜单栏、右上角工具按钮与页签的 Metro 质感 | @locked false */
+html.agy-metro-active :is(header, [role="tablist"], [role="status"], .titlebar, [role="menubar"], [data-agy-metro-topbar]):not([data-agy-metro-urlbar]) {
+  background-color: var(--metro-header-bg) !important;
+  background-image: none !important;
+  border-color: var(--metro-border-subtle) !important;
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active :is(header, .titlebar, [data-agy-metro-topbar]):not([data-agy-metro-urlbar]) {
+  border-bottom: 1px solid var(--metro-border-subtle) !important;
+}
+
+html.agy-metro-active :is(header, .titlebar, [role="menubar"], [data-agy-metro-topbar]):not([data-agy-metro-urlbar]) :is(div, nav):not([role="tab"]):not([role="menu"]):not([role="listbox"]):not([data-agy-metro-popover]):not([data-agy-metro-urlbar]):not([class*="absolute"]):not([class*="fixed"]):not([class*="shadow"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active :is(header, .titlebar, [role="menubar"], [data-agy-metro-topbar]):not([data-agy-metro-urlbar]) :is(button, a, span):not([data-agy-metro-urlbar]):not([role="menuitem"]):not([role="option"]):not(.text-transparent):not(.sr-only) {
+  color: var(--metro-text-primary) !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow: none;
+}
+
+html.agy-metro-active :is(header, .titlebar, [role="menubar"], [data-agy-metro-topbar]):not([data-agy-metro-urlbar]) :is(button, [role="button"], a):not([role="tab"]):not([role="menuitem"]):not([role="option"]):not([aria-pressed="true"]):not([aria-expanded="true"]):not([data-state="open"]):not([data-state="on"]):not([data-active="true"]),
+html.agy-metro-active :is(header, .titlebar, [role="menubar"], [data-agy-metro-topbar]):not([data-agy-metro-urlbar]) :is(button, [role="button"]):not([role="tab"]):not([role="menuitem"]):not([role="option"]) > :is(div, span) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active :is(header, .titlebar, [role="menubar"], [data-agy-metro-topbar]):not([data-agy-metro-urlbar]) :is(button, [role="button"]):is([aria-pressed="true"], [aria-expanded="true"], [data-state="open"], [data-state="on"], [data-active="true"]):not([role="tab"]):not([role="menuitem"]):not([role="option"]) {
+  background-color: var(--metro-tile-hover-bg) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--metro-border-strong) !important;
+}
+
+html.agy-metro-active [data-agy-metro-urlbar-row] {
+  background-color: var(--metro-header-bg) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--metro-border-subtle) !important;
+  border-radius: var(--metro-radius) !important;
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active [data-agy-metro-urlbar-row] :is(button, a):not(:disabled) {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--metro-text-primary) !important;
+  border-radius: var(--metro-radius) !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active [data-agy-metro-urlbar-row] :is(button, a):not(:disabled):hover {
+  background-color: var(--metro-tile-hover-bg) !important;
+}
+
+html.agy-metro-active [data-agy-metro-urlbar]:not([data-agy-metro-urlbar-row]) {
+  background-color: var(--metro-tile-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--metro-border-subtle) !important;
+  border-radius: var(--metro-radius) !important;
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active [data-agy-metro-urlbar-row] > input:not(.text-transparent):not([data-testid="browser-url-input"]) {
+  background-color: var(--metro-tile-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--metro-border-subtle) !important;
+  border-radius: var(--metro-radius) !important;
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active :is([data-agy-metro-urlbar] input, [data-testid="browser-url-input"]) {
+  background-color: transparent !important;
+  border-radius: var(--metro-radius) !important;
+  caret-color: var(--metro-tile-1);
+}
+
+html.agy-metro-active body :is([data-testid="browser-url-input"].text-transparent, [data-agy-metro-urlbar] input.text-transparent) {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  caret-color: transparent !important;
+}
+
+html.agy-metro-active body :is([data-testid="browser-url-input"]:not(.text-transparent), [data-agy-metro-urlbar] input:not(.text-transparent)) {
+  color: var(--metro-text-primary) !important;
+  -webkit-text-fill-color: var(--metro-text-primary) !important;
+  caret-color: var(--metro-tile-1) !important;
+}
+
+html.agy-metro-active :is(header, .titlebar, [role="menubar"], [data-agy-metro-topbar]):not([data-agy-metro-urlbar]) button:hover:not(:disabled):not([role="tab"][aria-selected="true"]):not([role="menuitem"]):not([role="option"]) {
+  background-color: var(--metro-tile-hover-bg) !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active [role="tab"] {
+  border-radius: var(--metro-radius) !important;
+  color: var(--metro-text-secondary) !important;
+}
+
+html.agy-metro-active :is([role="tab"][aria-selected="true"], [role="tab"][data-state="active"]) {
+  background-color: var(--metro-tile-bg) !important;
+  color: var(--metro-text-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--metro-border-strong) !important;
+}

@@ -1,0 +1,29 @@
+{
+  "id": "morandi-studio",
+  "name": "莫兰迪静物画室",
+  "subtitle": "暖岩灰底 + 雾霾青 / 陶土红 / 鼠尾草绿 / 赭石砂",
+  "mode": "dark",
+  "author": "Metro Atelier",
+  "colors": {
+    "canvasBg": "#1D1C1A",
+    "sidebarBg": "#242220",
+    "headerBg": "#201F1D",
+    "tileBg": "#2A2825",
+    "tileHoverBg": "#34312D",
+    "tileActiveBg": "#567082",
+    "composerBg": "#272522",
+    "popoverBg": "#262421",
+    "textPrimary": "#EFECE6",
+    "textSecondary": "#CAC4BA",
+    "textMuted": "#979085",
+    "textOnAccent": "#FAF8F4",
+    "borderSubtle": "rgba(239, 236, 230, 0.12)",
+    "borderStrong": "rgba(239, 236, 230, 0.26)",
+    "revealBorder": "rgba(239, 236, 230, 0.42)",
+    "tile1": "#567082",
+    "tile2": "#9E6354",
+    "tile3": "#A3875B",
+    "tile4": "#617560",
+    "tile5": "#7A6373"
+  }
+}

@@ -1,0 +1,142 @@
+/* @title 画布与几何底纹 | @desc 设置主画布背景、全局直角几何、去渐变遮罩与扁平滚动条 | @locked false */
+html.agy-metro-active,
+html.agy-metro-active body {
+  background-image: none !important;
+  color: var(--metro-text-primary) !important;
+  font-family: var(--metro-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.agy-metro-active:not([data-has-browser-hole="true"]):not(:has(> body[data-has-browser-hole="true"])),
+html.agy-metro-active body:not([data-has-browser-hole="true"]) {
+  background-color: var(--metro-canvas-bg) !important;
+}
+
+html.agy-metro-active[data-has-browser-hole="true"],
+html.agy-metro-active:has(> body[data-has-browser-hole="true"]),
+html.agy-metro-active body[data-has-browser-hole="true"],
+html.agy-metro-active body[data-has-browser-hole="true"] :is(
+  .browser-hole-ancestor[data-has-browser-hole="true"],
+  [data-main-content-body][data-has-browser-hole="true"],
+  [data-side-panel-body][data-has-browser-hole="true"],
+  [data-pane-id][data-has-browser-hole="true"],
+  [data-browser-hole]:not([data-browser-hole="false"])
+) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html.agy-metro-active [data-agy-metro-root] {
+  position: relative;
+  z-index: 1;
+  color: var(--metro-text-primary);
+}
+
+html.agy-metro-active [data-agy-metro-root][data-agy-metro-clear],
+html.agy-metro-active [data-agy-metro-root] [data-agy-metro-clear],
+html.agy-metro-active [data-agy-metro-chat-pane] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html.agy-metro-active [data-side-panel-body]:not([data-has-browser-hole="true"]),
+html.agy-metro-active [data-main-content-body]:not([data-has-browser-hole="true"]) {
+  background-color: var(--metro-canvas-bg) !important;
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active [data-agy-metro-root] :is(
+  button,
+  a,
+  textarea,
+  input,
+  select,
+  img,
+  [role="tab"],
+  [role="article"],
+  [role="dialog"],
+  [role="menu"],
+  [role="listbox"],
+  .agy-sheet,
+  .agy-card,
+  .artifact-card,
+  .agy-callout,
+  .agy-user-bubble,
+  .agy-takeover-card
+):not([role="slider"]):not([role="switch"]):not([data-agy-metro-urlbar]) {
+  border-radius: var(--metro-radius) !important;
+}
+
+html.agy-metro-active :is([role="dialog"], [role="menu"], [role="listbox"]) :is(button, a, input, select, img, div, span):not(svg):not([role="slider"]):not([role="switch"]) {
+  border-radius: var(--metro-radius) !important;
+}
+
+html.agy-metro-active .agy-sheet {
+  border-radius: var(--metro-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--metro-border-subtle) !important;
+  overflow: hidden;
+}
+
+html.agy-metro-active body [data-testid="aux-pane-split"] > [data-split-sash] {
+  width: 1px !important;
+  background-color: var(--card-edge, var(--metro-border-strong)) !important;
+}
+
+html.agy-metro-active body [data-testid="aux-pane-split"] > [data-split-sash]:hover,
+html.agy-metro-active body [data-testid="aux-pane-split"] > [data-split-sash]:has([data-dragging]) {
+  background-color: var(--metro-tile-1) !important;
+}
+
+html.agy-metro-active body [data-testid="tiling-splitter"][data-axis="horizontal"]::before {
+  width: 1px !important;
+  background-color: var(--card-edge, var(--metro-border-strong)) !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active body [data-testid="tiling-splitter"][data-axis="vertical"]::before {
+  height: 1px !important;
+  background-color: var(--card-edge, var(--metro-border-strong)) !important;
+  box-shadow: none !important;
+}
+
+html.agy-metro-active :is(.surface-glass, .surface-composer > .surface-composer-card, .agy-fastpick, .quick-input-widget, .agy-takeover-card) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.agy-metro-active [data-agy-metro-fade] {
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+html.agy-metro-active :is(
+  [data-agy-metro-chat-pane],
+  [data-agy-metro-chat-scroll],
+  [data-agy-metro-chat-scroll] > div,
+  .agy-sheet,
+  .agy-sheet > div
+) {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+html.agy-metro-active *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html.agy-metro-active *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.agy-metro-active *::-webkit-scrollbar-thumb {
+  background: var(--metro-border-strong);
+  border-radius: 0;
+}
+
+html.agy-metro-active *::-webkit-scrollbar-thumb:hover {
+  background: var(--metro-tile-1);
+}

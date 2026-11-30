@@ -1,0 +1,30 @@
+{
+  "id": "win10-fluent-light",
+  "name": "Win10 极简亮白",
+  "subtitle": "极简晴空云母 · 纯净系统蓝与冷灰精密线条",
+  "mode": "light",
+  "category": "modern",
+  "author": "Fluent Metro",
+  "colors": {
+    "canvasBg": "#F2F5F9",
+    "sidebarBg": "#E8EDF4",
+    "headerBg": "#EDF2F8",
+    "tileBg": "#FFFFFF",
+    "tileHoverBg": "#E2ECF8",
+    "tileActiveBg": "#0067C0",
+    "composerBg": "#FFFFFF",
+    "popoverBg": "#FFFFFF",
+    "textPrimary": "#0F172A",
+    "textSecondary": "#475569",
+    "textMuted": "#64748B",
+    "textOnAccent": "#FFFFFF",
+    "borderSubtle": "rgba(15, 23, 42, 0.12)",
+    "borderStrong": "rgba(0, 103, 192, 0.28)",
+    "revealBorder": "rgba(0, 120, 212, 0.55)",
+    "tile1": "#0067C0",
+    "tile2": "#0078D4",
+    "tile3": "#0099BC",
+    "tile4": "#0284C7",
+    "tile5": "#3B5BDB"
+  }
+}

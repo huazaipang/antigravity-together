@@ -1,0 +1,48 @@
+/* @title 代码编辑器与终端保护层 | @desc 锁定保护真实代码编辑器、终端与块级代码原生可读背景 | @locked true */
+html.agy-metro-active [data-agy-metro-protect],
+html.agy-metro-active :is(.monaco-editor, .cm-editor, .xterm, .integrated-terminal) {
+  background-color: var(--agy-metro-old-bg, var(--metro-tile-hover-bg)) !important;
+  border-radius: var(--metro-radius) !important;
+  border-color: var(--metro-border-subtle);
+  backdrop-filter: none !important;
+}
+
+html.agy-metro-active [data-agy-metro-protect]:not([data-agy-metro-dark-code]):not(:is(.monaco-editor, .cm-editor, .xterm, .integrated-terminal, .view-lines, canvas, video)),
+html.agy-metro-active pre:not([data-agy-metro-dark-code]) {
+  background-color: var(--agy-metro-old-bg, var(--metro-tile-hover-bg)) !important;
+  color: var(--metro-text-primary) !important;
+}
+
+html.agy-metro-active [data-agy-metro-dark-code="true"],
+html.agy-metro-active[data-agy-metro-mode="light"] :is(.monaco-editor, .cm-editor, .xterm, .integrated-terminal) {
+  --foreground: #e2e8f0 !important;
+  --syntax-default-fg: #e2e8f0 !important;
+  background-color: var(--agy-metro-old-bg, #141a24) !important;
+  color: #e8ecf5 !important;
+}
+
+html.agy-metro-active :is(pre, code, pre[class*="language-"], code[class*="language-"]) {
+  font-family: var(--metro-mono) !important;
+  border-radius: var(--metro-radius) !important;
+  text-shadow: none !important;
+}
+
+html.agy-metro-active[data-agy-metro-mode="light"] pre:not([data-agy-metro-dark-code]) {
+  background-color: var(--editor-code-block-background, #F6F8FC) !important;
+  color: var(--metro-text-primary) !important;
+  border: 1px solid var(--metro-border-subtle) !important;
+  border-radius: var(--metro-radius) !important;
+}
+
+html.agy-metro-active[data-agy-metro-mode="dark"] pre {
+  background-color: var(--editor-code-block-background, #0D131D) !important;
+  color: #e8ecf5 !important;
+  border: 1px solid var(--metro-border-subtle) !important;
+  border-radius: var(--metro-radius) !important;
+}
+
+html.agy-metro-active pre {
+  background-color: var(--agy-metro-old-bg, var(--editor-code-block-background, var(--metro-tile-hover-bg))) !important;
+  border: 1px solid var(--metro-border-subtle) !important;
+  border-radius: var(--metro-radius) !important;
+}

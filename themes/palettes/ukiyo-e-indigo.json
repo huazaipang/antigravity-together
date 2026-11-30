@@ -1,0 +1,29 @@
+{
+  "id": "ukiyo-e-indigo",
+  "name": "浮世绘蓝染",
+  "subtitle": "墨黛深蓝底 + 爱染青 / 朱印红 / 狐金 / 常磐松 / 藤紫",
+  "mode": "dark",
+  "author": "Metro Atelier",
+  "colors": {
+    "canvasBg": "#101720",
+    "sidebarBg": "#151E2A",
+    "headerBg": "#121A24",
+    "tileBg": "#1A2534",
+    "tileHoverBg": "#223044",
+    "tileActiveBg": "#2B5B84",
+    "composerBg": "#17212F",
+    "popoverBg": "#161F2C",
+    "textPrimary": "#F3EFE6",
+    "textSecondary": "#CEC9BE",
+    "textMuted": "#9499A3",
+    "textOnAccent": "#FAF8F3",
+    "borderSubtle": "rgba(243, 239, 230, 0.12)",
+    "borderStrong": "rgba(243, 239, 230, 0.28)",
+    "revealBorder": "rgba(243, 239, 230, 0.44)",
+    "tile1": "#2B5B84",
+    "tile2": "#B84A39",
+    "tile3": "#C48F3A",
+    "tile4": "#346B5C",
+    "tile5": "#645882"
+  }
+}

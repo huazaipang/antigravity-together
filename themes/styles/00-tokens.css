@@ -1,0 +1,145 @@
+/* @title 核心色彩与设计变量 | @desc 映射艺术配色与磁贴几何参数到界面令牌 | @locked true */
+html.agy-metro-active,
+html.agy-metro-active body,
+html.agy-metro-active [data-agy-metro-root],
+html.agy-metro-active .agy-inset-shell,
+html.agy-metro-active .dark .agy-inset-shell {
+  --metro-font: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --metro-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  --background: var(--metro-canvas-bg) !important;
+  --body-background: var(--metro-canvas-bg) !important;
+  --content: var(--metro-canvas-bg) !important;
+  --color-background: var(--metro-canvas-bg) !important;
+
+  --foreground: var(--metro-text-primary) !important;
+  --color-foreground: var(--metro-text-primary) !important;
+  --card: var(--metro-tile-bg) !important;
+  --color-card: var(--metro-tile-bg) !important;
+  --card-foreground: var(--metro-text-primary) !important;
+  --popover: var(--metro-popover-bg) !important;
+  --popover-foreground: var(--metro-text-primary) !important;
+  --glass: var(--metro-popover-bg) !important;
+
+  --muted: var(--metro-tile-hover-bg) !important;
+  --color-muted: var(--metro-tile-hover-bg) !important;
+  --muted-foreground: var(--metro-text-secondary) !important;
+  --color-muted-foreground: var(--metro-text-secondary) !important;
+  --placeholder: var(--metro-text-muted) !important;
+  --color-placeholder: var(--metro-text-muted) !important;
+
+  --secondary: var(--metro-tile-hover-bg) !important;
+  --color-secondary: var(--metro-tile-hover-bg) !important;
+  --secondary-foreground: var(--metro-text-primary) !important;
+  --color-secondary-foreground: var(--metro-text-primary) !important;
+  --accent: var(--metro-tile-hover-bg) !important;
+  --accent-foreground: var(--metro-text-primary) !important;
+
+  --primary: var(--metro-tile-1) !important;
+  --color-primary: var(--metro-tile-1) !important;
+  --primary-foreground: var(--metro-text-on-accent) !important;
+  --color-primary-foreground: var(--metro-text-on-accent) !important;
+  --cta: var(--metro-tile-1) !important;
+  --cta-foreground: var(--metro-text-on-accent) !important;
+  --link: var(--metro-tile-1) !important;
+  --color-link: var(--metro-tile-1) !important;
+
+  --sidebar: var(--metro-sidebar-bg) !important;
+  --color-sidebar: var(--metro-sidebar-bg) !important;
+  --sidebar-foreground: var(--metro-text-primary) !important;
+  --sidebar-muted: var(--metro-tile-hover-bg) !important;
+  --color-sidebar-muted: var(--metro-tile-hover-bg) !important;
+  --sidebar-secondary: var(--metro-tile-active-bg) !important;
+  --color-sidebar-secondary: var(--metro-tile-active-bg) !important;
+  --sidebar-accent: var(--metro-tile-hover-bg) !important;
+  --sidebar-accent-foreground: var(--metro-text-primary) !important;
+  --sidebar-primary: var(--metro-tile-1) !important;
+  --sidebar-primary-foreground: var(--metro-text-on-accent) !important;
+  --sidebar-border: var(--metro-border-subtle) !important;
+
+  --shell: var(--metro-sidebar-bg) !important;
+  --onyx-frame: var(--metro-canvas-bg) !important;
+  --onyx-well: var(--metro-sidebar-bg) !important;
+  --onyx-raised: var(--metro-tile-bg) !important;
+  --onyx-selected: var(--metro-tile-hover-bg) !important;
+  --onyx-key: var(--metro-tile-bg) !important;
+
+  --border: var(--metro-border-subtle) !important;
+  --color-border: var(--metro-border-subtle) !important;
+  --card-border: var(--metro-border-subtle) !important;
+  --color-card-border: var(--metro-border-subtle) !important;
+  --glass-highlight: var(--metro-border-subtle) !important;
+  --input: var(--metro-border-strong) !important;
+  --glass-border: var(--metro-border-strong) !important;
+  --ring: var(--metro-tile-1) !important;
+  --nux-focus-ring: var(--metro-reveal-border) !important;
+  --home-glow: transparent !important;
+
+  --shell-canvas: var(--metro-sidebar-bg) !important;
+  --card-edge: color-mix(in srgb, var(--metro-text-primary) 16%, transparent) !important;
+  --sash-line: var(--metro-tile-1) !important;
+  --sash-glow: var(--metro-reveal-border) !important;
+
+  --rt-color-dark: var(--metro-popover-bg) !important;
+  --rt-color-white: var(--metro-text-primary) !important;
+  --rt-opacity: 1 !important;
+
+  --radius: var(--metro-radius) !important;
+  --radius-xs: var(--metro-radius) !important;
+  --radius-sm: var(--metro-radius) !important;
+  --radius-md: var(--metro-radius) !important;
+  --radius-lg: var(--metro-radius) !important;
+  --radius-xl: var(--metro-radius) !important;
+  --radius-2xl: var(--metro-radius) !important;
+  --radius-3xl: var(--metro-radius) !important;
+  --nux-radius-md: var(--metro-radius) !important;
+  --nux-radius-lg: var(--metro-radius) !important;
+  --nux-radius-xl: var(--metro-radius) !important;
+  --nux-radius-2xl: var(--metro-radius) !important;
+  --nux-composer-radius: var(--metro-radius) !important;
+  --nux-composer-frame-radius: var(--metro-radius) !important;
+}
+
+html.agy-metro-active[data-agy-metro-mode="light"],
+html.agy-metro-active[data-agy-metro-mode="light"] body {
+  color-scheme: light !important;
+  --scrim: rgba(15, 23, 42, 0.36) !important;
+  --glass-shadow: 0 10px 26px -8px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+  --nux-chip-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  --code-foreground: var(--metro-tile-1) !important;
+  --color-code: var(--metro-tile-1) !important;
+  --editor-code-block-background: #F6F8FC !important;
+  --syntax-default-fg: #0F172A !important;
+  --syntax-comment: #64748B !important;
+  --syntax-punctuation: #475569 !important;
+  --syntax-string: #116329 !important;
+  --syntax-inserted: #116329 !important;
+  --syntax-attr-value: #116329 !important;
+  --syntax-keyword: #7C3AED !important;
+  --syntax-tag: #0067C0 !important;
+  --syntax-function: #005A9E !important;
+  --syntax-property: #005A9E !important;
+  --syntax-constant: #B45309 !important;
+  --syntax-number: #B45309 !important;
+  --syntax-attr-name: #9A3412 !important;
+  --syntax-class-name: #9A3412 !important;
+  --syntax-builtin: #B91C1C !important;
+  --syntax-deleted: #B91C1C !important;
+  --syntax-operator: #0E7490 !important;
+  --syntax-variable: #1E293B !important;
+  --syntax-regex: #A21CAF !important;
+}
+
+html.agy-metro-active[data-agy-metro-mode="dark"],
+html.agy-metro-active[data-agy-metro-mode="dark"] body {
+  color-scheme: dark !important;
+  --scrim: rgba(0, 0, 0, 0.64) !important;
+  --glass-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.45), 0 3px 10px -2px rgba(0, 0, 0, 0.32) !important;
+  --nux-chip-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.28) !important;
+  --editor-code-block-background: #0D131D !important;
+  --syntax-default-fg: #E2E8F0 !important;
+}
+
+html.agy-metro-active body[data-has-browser-hole="true"] {
+  --body-background: transparent !important;
+}

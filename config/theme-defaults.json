@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "paletteId": "win10-fluent-dark",
+  "customColors": {},
+  "tileRadius": 0,
+  "tileGap": 4,
+  "chatMode": "tiled",
+  "backdropPattern": "fluent-grid",
+  "backdropOpacity": 14,
+  "tileStripeWidth": 2,
+  "hostPort": null,
+  "disabledModules": []
+}

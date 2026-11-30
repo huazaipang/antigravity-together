@@ -1,0 +1,29 @@
+{
+  "id": "mondrian-gallery",
+  "name": "蒙德里安白墙画廊",
+  "subtitle": "石膏暖白底 + 风格派钴蓝 / 胭脂红 / 那不勒斯黄 / 铜绿",
+  "mode": "light",
+  "author": "Metro Atelier",
+  "colors": {
+    "canvasBg": "#EFECE5",
+    "sidebarBg": "#E3DFD5",
+    "headerBg": "#E9E5DC",
+    "tileBg": "#FAF8F3",
+    "tileHoverBg": "#F1EDE3",
+    "tileActiveBg": "#1E4D8C",
+    "composerBg": "#FAF8F3",
+    "popoverBg": "#FCFBF7",
+    "textPrimary": "#1A1D22",
+    "textSecondary": "#434852",
+    "textMuted": "#6B707A",
+    "textOnAccent": "#FAF8F4",
+    "borderSubtle": "rgba(26, 29, 34, 0.14)",
+    "borderStrong": "rgba(26, 29, 34, 0.30)",
+    "revealBorder": "rgba(26, 29, 34, 0.50)",
+    "tile1": "#1E4D8C",
+    "tile2": "#B9382C",
+    "tile3": "#C89520",
+    "tile4": "#2A6D63",
+    "tile5": "#2D333D"
+  }
+}

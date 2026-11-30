@@ -1,0 +1,30 @@
+{
+  "id": "win10-fluent-dark",
+  "name": "Win10 未来暗黑",
+  "subtitle": "深空黑曜亚克力 · 系统钴蓝与冰青微光边框",
+  "mode": "dark",
+  "category": "modern",
+  "author": "Fluent Metro",
+  "colors": {
+    "canvasBg": "#0A0D12",
+    "sidebarBg": "#10151E",
+    "headerBg": "#0D121A",
+    "tileBg": "#151C28",
+    "tileHoverBg": "#1F2B3E",
+    "tileActiveBg": "#0078D4",
+    "composerBg": "#121824",
+    "popoverBg": "#141B26",
+    "textPrimary": "#F1F5F9",
+    "textSecondary": "#B8C4D4",
+    "textMuted": "#7E8DA3",
+    "textOnAccent": "#FFFFFF",
+    "borderSubtle": "rgba(255, 255, 255, 0.09)",
+    "borderStrong": "rgba(56, 189, 248, 0.28)",
+    "revealBorder": "rgba(56, 189, 248, 0.56)",
+    "tile1": "#0078D4",
+    "tile2": "#0099BC",
+    "tile3": "#2B88D8",
+    "tile4": "#00B7C3",
+    "tile5": "#4F6BED"
+  }
+}

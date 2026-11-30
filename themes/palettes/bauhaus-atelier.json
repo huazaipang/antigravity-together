@@ -1,0 +1,29 @@
+{
+  "id": "bauhaus-atelier",
+  "name": "包豪斯美术馆",
+  "subtitle": "深炭底 + 克莱因蓝 / 朱砂红 / 镉黄 / 青灰几何色块",
+  "mode": "dark",
+  "author": "Metro Atelier",
+  "colors": {
+    "canvasBg": "#14161A",
+    "sidebarBg": "#191C22",
+    "headerBg": "#16191F",
+    "tileBg": "#1E222A",
+    "tileHoverBg": "#272C36",
+    "tileActiveBg": "#1F5EA8",
+    "composerBg": "#1B1F27",
+    "popoverBg": "#1B1E25",
+    "textPrimary": "#F2EFE9",
+    "textSecondary": "#CBC5BA",
+    "textMuted": "#989288",
+    "textOnAccent": "#FAF8F4",
+    "borderSubtle": "rgba(242, 239, 233, 0.12)",
+    "borderStrong": "rgba(242, 239, 233, 0.28)",
+    "revealBorder": "rgba(242, 239, 233, 0.42)",
+    "tile1": "#1F5EA8",
+    "tile2": "#C84B31",
+    "tile3": "#C9932C",
+    "tile4": "#2A7B76",
+    "tile5": "#6E4468"
+  }
+}
