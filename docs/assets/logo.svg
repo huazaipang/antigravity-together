@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="t1" x1="8" y1="8" x2="61" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="t2" x1="67" y1="8" x2="120" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="t3" x1="8" y1="67" x2="61" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="t4" x1="67" y1="67" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" fill="#0A0D14"/>
+  <rect x="3" y="3" width="122" height="122" stroke="#1E293B" stroke-width="2"/>
+  <rect x="10" y="10" width="51" height="51" fill="url(#t1)"/>
+  <rect x="10" y="10" width="51" height="3" fill="#93C5FD"/>
+  <rect x="67" y="10" width="51" height="51" fill="url(#t2)"/>
+  <rect x="67" y="10" width="51" height="3" fill="#67E8F9"/>
+  <rect x="10" y="67" width="51" height="51" fill="url(#t3)"/>
+  <rect x="10" y="67" width="51" height="3" fill="#F9A8D4"/>
+  <rect x="67" y="67" width="51" height="51" fill="url(#t4)"/>
+  <rect x="67" y="67" width="51" height="3" fill="#6EE7B7"/>
+  <polygon points="64,53 75,64 64,75 53,64" fill="#FFFFFF" fill-opacity="0.96"/>
+  <polygon points="64,57 71,64 64,71 57,64" fill="#2563EB"/>
+</svg>
