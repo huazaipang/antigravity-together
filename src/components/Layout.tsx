@@ -447,7 +447,7 @@ export function Layout({
                     : 'text-[var(--rail-muted)] hover:text-[var(--rail-fg)]'
                 }`}
               >
-                Win10 现代
+                现代与节日
               </button>
               <button
                 type="button"
@@ -462,7 +462,7 @@ export function Layout({
               </button>
             </div>
           </div>
-          <div className={paletteGroup === 'modern' ? 'grid grid-cols-1 gap-1.5' : 'grid grid-cols-2 gap-1.5'}>
+          <div className="grid grid-cols-2 gap-1.5">
             {ART_PALETTES.filter((item) => item.group === paletteGroup).map((item) => {
               const isSelected = palette === item.id;
               return (

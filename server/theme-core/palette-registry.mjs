@@ -68,7 +68,13 @@ export function validatePalette(raw, sourceName = "palette") {
   return { id, name, subtitle, mode, category, author, colors };
 }
 
-const MODERN_PRIORITY = ["win10-fluent-dark", "win10-fluent-light", "win81-cobalt-dark"];
+const MODERN_PRIORITY = [
+  "win10-fluent-dark",
+  "future-prism-light",
+  "christmas-festive-light",
+  "win10-fluent-light",
+  "win81-cobalt-dark"
+];
 
 /**
  * Load all valid palette JSON files from palettesDir.

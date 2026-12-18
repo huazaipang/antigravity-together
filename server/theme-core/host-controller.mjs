@@ -236,6 +236,7 @@ export class HostController {
           ownerPid: process.pid,
           forceTakeover: Boolean(hasForeignTheme && allowTakeover),
           payloadVersion: this.payloadVersion,
+          paletteId: assembled.palette?.id || "",
           css: assembled.css,
           backdropDataUri: assembled.backdropDataUri,
           backdropOpacity: assembled.backdropOpacity,

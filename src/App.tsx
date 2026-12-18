@@ -28,6 +28,7 @@ import { Layout } from './components/Layout';
 import { CommandPalette, type NavTab } from './components/CommandPalette';
 import { ToastContainer, type ToastItem } from './components/Toast';
 import {
+  buildPalettePresetPatch,
   loadStoredPalette,
   loadSyncConsolePalette,
   mapAtelierToConsolePalette,
@@ -409,7 +410,7 @@ export default function App() {
             onRefresh={() => void loadAll(activeScopeId)}
             onToggleTheme={(enabled) => void handleToggleTheme(enabled)}
             onSelectThemePalette={(paletteId) =>
-              void handlePatchTheme({ paletteId, customColors: {} })
+              void handlePatchTheme(buildPalettePresetPatch(paletteId))
             }
             onTogglePetOverlay={(launch) => void handleTogglePetOverlay(launch)}
             onQuickBackup={async () => {

@@ -194,6 +194,192 @@
   --accent-danger: #C42B1C;
 }
 
+/* Future Prism: Zhipu-clarity luminous white + electric cobalt-violet-cyan iridescent gradients */
+[data-palette="future-prism"] {
+  color-scheme: light;
+  --canvas-bg: #F8FAFF;
+  --canvas-grid: rgba(37, 99, 235, 0.048);
+  --canvas-dot: rgba(37, 99, 235, 0.08);
+  --panel-bg: #FFFFFF;
+  --panel-elevated: #FFFFFF;
+  --panel-subtle: #EEF3FF;
+  --input-bg: #FFFFFF;
+  --border-subtle: rgba(59, 130, 246, 0.14);
+  --border-strong: rgba(37, 99, 235, 0.34);
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+
+  --rail-bg: #F3F6FF;
+  --rail-surface: #FFFFFF;
+  --rail-hover: #E0E9FF;
+  --rail-border: rgba(59, 130, 246, 0.16);
+  --rail-fg: #0F172A;
+  --rail-muted: #475569;
+
+  --vivid-plugins: #2563EB;
+  --vivid-skills: #10B981;
+  --vivid-mcp: #7C3AED;
+  --vivid-rules: #EC4899;
+  --vivid-import: #06B6D4;
+  --vivid-backups: #F59E0B;
+  --vivid-wine: #6366F1;
+  --vivid-builtin: #0EA5E9;
+  --vivid-theme: #4F46E5;
+  --vivid-pet: #06B6D4;
+
+  --tile-fg: #0F172A;
+  --tile-fg-soft: #334155;
+  --tile-chip-bg: rgba(37, 99, 235, 0.09);
+  --tile-chip-alt-bg: rgba(255, 255, 255, 0.92);
+  --tile-divider: rgba(37, 99, 235, 0.13);
+  --tile-border: rgba(59, 130, 246, 0.16);
+  --tile-top-specular: rgba(255, 255, 255, 0.95);
+  --tile-hover-outline: rgba(79, 70, 229, 0.52);
+  --tile-reveal-glow: rgba(124, 58, 237, 0.10);
+  --tile-bar-track: rgba(37, 99, 235, 0.14);
+  --tile-bar-fill: #2563EB;
+  --tile-accent-w: 3px;
+
+  --tile-toggle-on-bg: #2563EB;
+  --tile-toggle-on-border: #4F46E5;
+  --tile-toggle-on-thumb: #FFFFFF;
+  --tile-toggle-off-bg: rgba(255, 255, 255, 0.92);
+  --tile-toggle-off-border: rgba(59, 130, 246, 0.34);
+  --tile-toggle-off-thumb: #475569;
+
+  --tile-btn-border: rgba(37, 99, 235, 0.30);
+  --tile-btn-bg: rgba(239, 246, 255, 0.92);
+  --tile-btn-hover: #FFFFFF;
+
+  --tile-plugins: linear-gradient(145deg, #FFFFFF 0%, #EFF6FF 100%);
+  --tile-plugins-2: linear-gradient(145deg, #FFFFFF 0%, #EEF2FF 100%);
+  --tile-plugins-3: linear-gradient(145deg, #FFFFFF 0%, #ECFEFF 100%);
+  --tile-builtin: linear-gradient(145deg, #FFFFFF 0%, #F0F9FF 100%);
+
+  --tile-skills: linear-gradient(145deg, #FFFFFF 0%, #ECFDF5 100%);
+  --tile-skills-2: linear-gradient(145deg, #FFFFFF 0%, #F0FDFA 100%);
+  --tile-skills-3: linear-gradient(145deg, #FFFFFF 0%, #ECFEFF 100%);
+  --tile-skill-plugin: linear-gradient(145deg, #FFFFFF 0%, #EFF6FF 100%);
+
+  --tile-mcp: linear-gradient(145deg, #FFFFFF 0%, #F5F3FF 100%);
+  --tile-mcp-2: linear-gradient(145deg, #FFFFFF 0%, #FAF5FF 100%);
+  --tile-mcp-3: linear-gradient(145deg, #FFFFFF 0%, #EEF2FF 100%);
+  --tile-mcp-plugin: linear-gradient(145deg, #FFFFFF 0%, #ECFEFF 100%);
+
+  --tile-rules: linear-gradient(145deg, #FFFFFF 0%, #FDF2F8 100%);
+  --tile-rules-2: linear-gradient(145deg, #FFFFFF 0%, #F5F3FF 100%);
+  --tile-import: linear-gradient(145deg, #FFFFFF 0%, #ECFEFF 100%);
+  --tile-backups: linear-gradient(145deg, #FFFFFF 0%, #FFFBEB 100%);
+  --tile-wine: linear-gradient(145deg, #FFFFFF 0%, #EEF2FF 100%);
+  --tile-theme: linear-gradient(135deg, #E8F0FF 0%, #EDE9FE 55%, #ECFEFF 100%);
+  --tile-pet: linear-gradient(135deg, #ECFEFF 0%, #EEF2FF 55%, #FDF2F8 100%);
+
+  --tile-muted-bg: #EEF3FF;
+  --tile-muted-fg: #0F172A;
+  --tile-muted-sub: #475569;
+
+  --accent-primary: #2563EB;
+  --accent-primary-hover: #4F46E5;
+  --accent-gold: #06B6D4;
+  --accent-ok: #10B981;
+  --accent-warn: #F59E0B;
+  --accent-danger: #EF4444;
+}
+
+/* Christmas Festive: snow-ivory base + ruby crimson, evergreen pine, champagne gold & frost blue */
+[data-palette="christmas-festive"] {
+  color-scheme: light;
+  --canvas-bg: #FFFBF7;
+  --canvas-grid: rgba(225, 29, 72, 0.042);
+  --canvas-dot: rgba(217, 119, 6, 0.08);
+  --panel-bg: #FFFFFF;
+  --panel-elevated: #FFFFFF;
+  --panel-subtle: #FFF1F2;
+  --input-bg: #FFFFFF;
+  --border-subtle: rgba(225, 29, 72, 0.14);
+  --border-strong: rgba(5, 150, 105, 0.34);
+  --text-primary: #1F1215;
+  --text-secondary: #4A2E35;
+  --text-muted: #7D5B62;
+
+  --rail-bg: #FFF3F2;
+  --rail-surface: #FFFFFF;
+  --rail-hover: #FEE2E2;
+  --rail-border: rgba(225, 29, 72, 0.15);
+  --rail-fg: #1F1215;
+  --rail-muted: #6E4A52;
+
+  --vivid-plugins: #E11D48;
+  --vivid-skills: #059669;
+  --vivid-mcp: #D97706;
+  --vivid-rules: #0284C7;
+  --vivid-import: #9333EA;
+  --vivid-backups: #16A34A;
+  --vivid-wine: #BE185D;
+  --vivid-builtin: #0284C7;
+  --vivid-theme: #E11D48;
+  --vivid-pet: #D97706;
+
+  --tile-fg: #1F1215;
+  --tile-fg-soft: #5C3A42;
+  --tile-chip-bg: rgba(225, 29, 72, 0.08);
+  --tile-chip-alt-bg: rgba(255, 255, 255, 0.92);
+  --tile-divider: rgba(225, 29, 72, 0.12);
+  --tile-border: rgba(225, 29, 72, 0.15);
+  --tile-top-specular: rgba(255, 255, 255, 0.96);
+  --tile-hover-outline: rgba(217, 119, 6, 0.56);
+  --tile-reveal-glow: rgba(225, 29, 72, 0.08);
+  --tile-bar-track: rgba(225, 29, 72, 0.13);
+  --tile-bar-fill: #E11D48;
+  --tile-accent-w: 3px;
+
+  --tile-toggle-on-bg: #059669;
+  --tile-toggle-on-border: #059669;
+  --tile-toggle-on-thumb: #FFFFFF;
+  --tile-toggle-off-bg: rgba(255, 255, 255, 0.92);
+  --tile-toggle-off-border: rgba(225, 29, 72, 0.30);
+  --tile-toggle-off-thumb: #6E4A52;
+
+  --tile-btn-border: rgba(225, 29, 72, 0.28);
+  --tile-btn-bg: rgba(255, 241, 242, 0.92);
+  --tile-btn-hover: #FFFFFF;
+
+  --tile-plugins: linear-gradient(145deg, #FFFFFF 0%, #FFF1F2 100%);
+  --tile-plugins-2: linear-gradient(145deg, #FFFFFF 0%, #FCE7F3 100%);
+  --tile-plugins-3: linear-gradient(145deg, #FFFFFF 0%, #FEF3C7 100%);
+  --tile-builtin: linear-gradient(145deg, #FFFFFF 0%, #E0F2FE 100%);
+
+  --tile-skills: linear-gradient(145deg, #FFFFFF 0%, #ECFDF5 100%);
+  --tile-skills-2: linear-gradient(145deg, #FFFFFF 0%, #F0FDF4 100%);
+  --tile-skills-3: linear-gradient(145deg, #FFFFFF 0%, #CCFBF1 100%);
+  --tile-skill-plugin: linear-gradient(145deg, #FFFFFF 0%, #FFF1F2 100%);
+
+  --tile-mcp: linear-gradient(145deg, #FFFFFF 0%, #FFFBEB 100%);
+  --tile-mcp-2: linear-gradient(145deg, #FFFFFF 0%, #FEF3C7 100%);
+  --tile-mcp-3: linear-gradient(145deg, #FFFFFF 0%, #ECFDF5 100%);
+  --tile-mcp-plugin: linear-gradient(145deg, #FFFFFF 0%, #E0F2FE 100%);
+
+  --tile-rules: linear-gradient(145deg, #FFFFFF 0%, #F0F9FF 100%);
+  --tile-rules-2: linear-gradient(145deg, #FFFFFF 0%, #FAF5FF 100%);
+  --tile-import: linear-gradient(145deg, #FFFFFF 0%, #FAF5FF 100%);
+  --tile-backups: linear-gradient(145deg, #FFFFFF 0%, #F0FDF4 100%);
+  --tile-wine: linear-gradient(145deg, #FFFFFF 0%, #FCE7F3 100%);
+  --tile-theme: linear-gradient(135deg, #FFF1F2 0%, #FEF3C7 55%, #ECFDF5 100%);
+  --tile-pet: linear-gradient(135deg, #FEF3C7 0%, #FFF1F2 55%, #E0F2FE 100%);
+
+  --tile-muted-bg: #FFF1F2;
+  --tile-muted-fg: #1F1215;
+  --tile-muted-sub: #6E4A52;
+
+  --accent-primary: #E11D48;
+  --accent-primary-hover: #BE123C;
+  --accent-gold: #D97706;
+  --accent-ok: #059669;
+  --accent-warn: #D97706;
+  --accent-danger: #DC2626;
+}
+
 [data-palette="win81-cobalt"] {
   color-scheme: dark;
   --canvas-bg: #091529;
@@ -688,6 +874,28 @@ body,
   background-size: 22px 22px;
 }
 
+[data-palette="future-prism"] .metro-canvas {
+  background-color: #F8FAFF;
+  background-image:
+    radial-gradient(760px 420px at 88% 8%, rgba(124, 58, 237, 0.12), transparent 65%),
+    radial-gradient(640px 380px at 16% 18%, rgba(37, 99, 235, 0.10), transparent 62%),
+    radial-gradient(620px 360px at 78% 88%, rgba(6, 182, 212, 0.11), transparent 65%),
+    linear-gradient(to right, rgba(59, 130, 246, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+[data-palette="christmas-festive"] .metro-canvas {
+  background-color: #FFFBF7;
+  background-image:
+    radial-gradient(720px 400px at 86% 8%, rgba(225, 29, 72, 0.10), transparent 65%),
+    radial-gradient(620px 360px at 14% 20%, rgba(217, 119, 6, 0.10), transparent 62%),
+    radial-gradient(680px 380px at 80% 88%, rgba(5, 150, 105, 0.11), transparent 65%),
+    linear-gradient(to right, rgba(225, 29, 72, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 150, 105, 0.036) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
 .metro-tile {
   position: relative;
   overflow: hidden;
@@ -783,7 +991,17 @@ body,
   border: 1px solid transparent;
   background-color: var(--accent-primary);
   color: #FFFFFF;
-  transition: background-color 120ms ease, transform 100ms ease;
+  transition: background-color 120ms ease, transform 100ms ease, filter 120ms ease;
+}
+
+[data-palette="future-prism"] .metro-btn-primary {
+  background-image: linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%);
+  box-shadow: 0 3px 12px rgba(37, 99, 235, 0.24);
+}
+
+[data-palette="christmas-festive"] .metro-btn-primary {
+  background-image: linear-gradient(135deg, #DC2626 0%, #E11D48 55%, #D97706 100%);
+  box-shadow: 0 3px 12px rgba(225, 29, 72, 0.22);
 }
 
 .metro-btn-primary:hover:not(:disabled) {

@@ -243,10 +243,19 @@ if (!app.requestSingleInstanceLock()) {
     if (mainWindow.isMinimized()) {
       mainWindow.restore();
     }
-    if (!mainWindow.isVisible()) {
-      mainWindow.show();
+    mainWindow.setSkipTaskbar(false);
+    mainWindow.show();
+    if (typeof mainWindow.moveTop === "function") {
+      mainWindow.moveTop();
     }
+    // Brief always-on-top pulse defeats Windows foreground focus lock on second-instance activation
+    mainWindow.setAlwaysOnTop(true);
     mainWindow.focus();
+    setTimeout(() => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.setAlwaysOnTop(false);
+      }
+    }, 120);
     if (navigateTab) {
       mainWindow.webContents.send("desktop:navigate", navigateTab);
     }
@@ -359,6 +368,7 @@ if (!app.requestSingleInstanceLock()) {
       height: 880,
       minWidth: 1080,
       minHeight: 680,
+      show: false,
       title: "Antigravity Together",
       icon: fs.existsSync(ICON_PATH) ? ICON_PATH : undefined,
       autoHideMenuBar: true,
@@ -372,6 +382,9 @@ if (!app.requestSingleInstanceLock()) {
     });
 
     mainWindow.setMenuBarVisibility(false);
+    mainWindow.once("ready-to-show", () => {
+      focusMainWindow();
+    });
     mainWindow.loadURL(buildSplashHtml());
 
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {

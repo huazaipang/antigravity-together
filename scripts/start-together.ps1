@@ -54,7 +54,7 @@ if (-not $WebOnly -and (Test-Path $ElectronExe) -and (Test-Path $DesktopEntry)) 
   if ($NoHostDiscovery) {
     $env:TOGETHER_NO_HOST_DISCOVERY = '1'
   }
-  Start-Process -FilePath $ElectronExe -ArgumentList @("`"$DesktopEntry`"") -WorkingDirectory $AppDir
+  Start-Process -FilePath $ElectronExe -ArgumentList @("`"$DesktopEntry`"") -WorkingDirectory $AppDir -WindowStyle Normal
   exit 0
 }
 

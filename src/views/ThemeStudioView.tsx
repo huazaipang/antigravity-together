@@ -25,6 +25,7 @@ import type {
   ThemeState,
 } from '../../shared/types';
 import { ToggleSwitch } from '../components/ToggleSwitch';
+import { buildPalettePresetPatch } from '../theme/palettes';
 import { buildMockAntigravityDocument } from '../utils/mockAntigravity';
 
 interface ThemeStudioViewProps {
@@ -59,6 +60,8 @@ const COLOR_FIELDS = [
 
 const BACKDROP_OPTIONS: Array<{ id: ThemeBackdropPattern; label: string }> = [
   { id: 'fluent-grid', label: 'Win10 未来网格' },
+  { id: 'future-prism', label: '未来霓虹棱镜' },
+  { id: 'christmas-festive', label: '圣诞星雪彩带' },
   { id: 'win8-horizon', label: 'Win8.1 锐角光束' },
   { id: 'bauhaus-blocks', label: '包豪斯几何块' },
   { id: 'mondrian-grid', label: '蒙德里安网格' },
@@ -125,6 +128,7 @@ export function ThemeStudioView({
       }
       const config = {
         owner: 'studio-preview',
+        paletteId: themeState.assembled.palette.id,
         css: themeState.assembled.css,
         backdropDataUri: themeState.assembled.backdropDataUri,
         backdropOpacity: themeState.assembled.backdropOpacity,
@@ -340,7 +344,7 @@ export function ThemeStudioView({
               {(
                 [
                   { id: 'all', label: `全部 (${palettes.length})` },
-                  { id: 'modern', label: `Win10 现代 (${modernCount})` },
+                  { id: 'modern', label: `现代风格 (${modernCount})` },
                   { id: 'art', label: `艺术典藏 (${artCount})` },
                   { id: 'dark', label: `深色系 (${darkCount})` },
                   { id: 'light', label: `浅色系 (${lightCount})` },
@@ -368,7 +372,7 @@ export function ThemeStudioView({
                   <button
                     key={pal.id}
                     type="button"
-                    onClick={() => void onPatchSettings({ paletteId: pal.id, customColors: {} })}
+                    onClick={() => void onPatchSettings(buildPalettePresetPatch(pal.id))}
                     className={`p-2.5 text-left border transition-colors ${
                       isSelected
                         ? 'border-[var(--accent-primary)] bg-[var(--tile-theme)] shadow-[inset_0_0_0_1px_var(--accent-primary)]'

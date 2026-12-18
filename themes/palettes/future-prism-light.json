@@ -1,0 +1,30 @@
+{
+  "id": "future-prism-light",
+  "name": "未来智境",
+  "subtitle": "纯净雪白画布 · 电光蓝紫青霓虹棱镜渐变",
+  "mode": "light",
+  "category": "modern",
+  "author": "Fluent Metro",
+  "colors": {
+    "canvasBg": "#F7F9FF",
+    "sidebarBg": "#F2F6FF",
+    "headerBg": "#F8FAFF",
+    "tileBg": "#FFFFFF",
+    "tileHoverBg": "#EEF3FF",
+    "tileActiveBg": "#2563EB",
+    "composerBg": "#FFFFFF",
+    "popoverBg": "#FFFFFF",
+    "textPrimary": "#0F172A",
+    "textSecondary": "#334155",
+    "textMuted": "#64748B",
+    "textOnAccent": "#FFFFFF",
+    "borderSubtle": "rgba(59, 130, 246, 0.16)",
+    "borderStrong": "rgba(37, 99, 235, 0.36)",
+    "revealBorder": "rgba(124, 58, 237, 0.65)",
+    "tile1": "#2563EB",
+    "tile2": "#7C3AED",
+    "tile3": "#06B6D4",
+    "tile4": "#EC4899",
+    "tile5": "#10B981"
+  }
+}

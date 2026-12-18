@@ -1,0 +1,30 @@
+{
+  "id": "christmas-festive-light",
+  "name": "圣诞欢歌",
+  "subtitle": "初雪暖白画布 · 圣诞绯红松绿与流金星光",
+  "mode": "light",
+  "category": "modern",
+  "author": "Fluent Metro",
+  "colors": {
+    "canvasBg": "#FFFBF7",
+    "sidebarBg": "#FFF3F2",
+    "headerBg": "#FFF8F3",
+    "tileBg": "#FFFFFF",
+    "tileHoverBg": "#FEECEB",
+    "tileActiveBg": "#E11D48",
+    "composerBg": "#FFFFFF",
+    "popoverBg": "#FFFFFF",
+    "textPrimary": "#1F1215",
+    "textSecondary": "#4A2E35",
+    "textMuted": "#7D5B62",
+    "textOnAccent": "#FFFFFF",
+    "borderSubtle": "rgba(225, 29, 72, 0.15)",
+    "borderStrong": "rgba(5, 150, 105, 0.34)",
+    "revealBorder": "rgba(217, 119, 6, 0.68)",
+    "tile1": "#E11D48",
+    "tile2": "#059669",
+    "tile3": "#D97706",
+    "tile4": "#0284C7",
+    "tile5": "#9333EA"
+  }
+}

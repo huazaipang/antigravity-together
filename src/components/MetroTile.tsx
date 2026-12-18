@@ -131,7 +131,7 @@ export function MetroTile({
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       style={{
-        backgroundColor: resolvedBg,
+        background: resolvedBg,
         color: resolvedFg,
         borderLeft: accentLeft ? `var(--tile-accent-w, 3px) solid ${accentLeft}` : undefined,
       }}

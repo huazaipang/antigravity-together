@@ -30,10 +30,12 @@ test('Theme core loads modern & archived palettes, generates futuristic backdrop
   const stylesDir = path.join(ROOT_DIR, 'themes', 'styles');
   const palettes = loadPalettes(palettesDir);
 
-  assert.ok(palettes.length >= 10, 'Expected at least 10 palettes (3 modern + 7 archived art)');
+  assert.ok(palettes.length >= 12, 'Expected at least 12 palettes (5 modern + 7 archived art)');
   assert.equal(palettes[0].id, 'win10-fluent-dark');
   assert.equal(palettes[0].category, 'modern');
-  assert.equal(palettes.filter((p) => p.category === 'modern').length, 3);
+  assert.ok(palettes.filter((p) => p.category === 'modern').length >= 5);
+  assert.ok(palettes.some((p) => p.id === 'future-prism-light' && p.mode === 'light'));
+  assert.ok(palettes.some((p) => p.id === 'christmas-festive-light' && p.mode === 'light'));
   assert.ok(palettes.filter((p) => p.category === 'art').length >= 7);
 
   const assembled = assembleTheme({
@@ -58,11 +60,18 @@ test('Theme core loads modern & archived palettes, generates futuristic backdrop
   assert.equal(protectMod?.locked, true);
   assert.equal(motionMod?.enabled, false);
   assert.ok(assembled.backdropDataUri.startsWith('data:image/svg+xml;charset=utf-8,'));
+  assert.match(decodeURIComponent(assembled.backdropDataUri), /<polygon[^>]+points="128,123/);
   assert.ok(
     generateBackdropDataUri('win8-horizon', assembled.palette.colors).startsWith(
       'data:image/svg+xml;charset=utf-8,',
     ),
   );
+  const futureBackdrop = generateBackdropDataUri('future-prism', assembled.palette.colors);
+  assert.ok(futureBackdrop.startsWith('data:image/svg+xml;charset=utf-8,'));
+  assert.match(decodeURIComponent(futureBackdrop), /id="fp-diag"/);
+  const xmasBackdrop = generateBackdropDataUri('christmas-festive', assembled.palette.colors);
+  assert.ok(xmasBackdrop.startsWith('data:image/svg+xml;charset=utf-8,'));
+  assert.match(decodeURIComponent(xmasBackdrop), /id="cf-ribbon"/);
   assert.equal(generateBackdropDataUri('none', assembled.palette.colors), '');
 });
 
@@ -75,9 +84,19 @@ test('installMetroTheme stays self-contained with performance guardrails and lig
   assert.match(source, /data-closed/);
   assert.match(source, /"presentation"/);
   assert.match(source, /rememberSaved/);
+  assert.match(source, /data-agy-metro-palette/);
+  assert.match(source, /data-agy-metro-window-titlebar/);
+  assert.match(source, /scheduleGeometrySettle/);
+  assert.match(source, /onLayoutTransitionEnd/);
   assert.match(source, /data-main-content-body/);
   assert.match(source, /data-has-browser-hole/);
   assert.match(source, /hasBrowserHole/);
+  assert.match(source, /el\.tagName === "CANVAS"\s*\|\|\s*el\.tagName === "VIDEO"/);
+  assert.doesNotMatch(
+    source,
+    /querySelectorAll\("header,\s*\.titlebar,\s*\[role='menubar'\],\s*\[role='tablist'\],\s*nav"\)/,
+    'topbarSet should not blindly include breadcrumb nav elements',
+  );
   assert.doesNotMatch(
     source,
     /attributeFilter:\s*\[\s*["']class["']/,
@@ -106,8 +125,23 @@ test('installMetroTheme stays self-contained with performance guardrails and lig
   assert.match(lightTheme.css, /\[data-testid="aux-pane-split"\]\s*>\s*\[data-split-sash\]/);
   assert.match(lightTheme.css, /\[data-testid="browser-url-input"\]\.text-transparent/);
   assert.match(lightTheme.css, /-webkit-text-fill-color:\s*transparent\s*!important/);
+  assert.match(lightTheme.css, /\[data-agy-metro-palette="future-prism-light"\]/);
+  assert.match(lightTheme.css, /\[data-agy-metro-palette="christmas-festive-light"\]/);
   assert.match(lightTheme.css, /body\[data-has-browser-hole="true"\]/);
   assert.match(lightTheme.css, /\[data-side-panel-body\]:not\(\[data-has-browser-hole="true"\]\)/);
+  assert.match(
+    lightTheme.css,
+    /\[data-main-content-body\]:not\(\[data-agy-metro-clear\]\):not\(\[data-has-browser-hole="true"\]\)/,
+  );
+  assert.match(lightTheme.css, /\[data-agy-metro-protect\]:not\(canvas\):not\(video\)/);
+  assert.match(lightTheme.css, /\[data-testid\*="holiday-"\].*canvas/);
+  assert.match(lightTheme.css, /\[data-testid="holiday-snow-overlay"\]/);
+  assert.match(lightTheme.css, /\[data-testid="holiday-frost-overlay"\]/);
+  assert.match(lightTheme.css, /\[data-testid="holiday-frost-dismiss-button"\]/);
+  assert.match(lightTheme.css, /\[data-main-content-body\]::after/);
+  assert.match(lightTheme.css, /\[data-side-panel-body\]::after/);
+  assert.match(lightTheme.css, /\[data-testid="voice-live-pill"\]/);
+  assert.match(lightTheme.css, /nav\[data-agy-metro-topbar\]/);
 });
 
 test('SettingsStore persists updates, supports undo, and resets cleanly in temp directory', () => {

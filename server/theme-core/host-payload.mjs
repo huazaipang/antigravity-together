@@ -167,9 +167,11 @@ export function installMetroTheme(config) {
   let fastTimer = null;
   let fastTimerIsRaf = false;
   let heavyTimer = null;
+  let geometrySettleTimer = null;
   let observer = null;
   let resize = null;
   let geometryTarget = null;
+  let geometryParentTarget = null;
   let chatPaneEl = null;
   let cachedSidebar = null;
   let lastArea = { scope: root, width: 0, height: 0 };
@@ -352,12 +354,24 @@ export function installMetroTheme(config) {
         height: "100%"
       });
     }
-    if (resize && geometryTarget !== region) {
-      if (geometryTarget && geometryTarget !== root) {
-        resize.unobserve(geometryTarget);
+    if (resize) {
+      if (geometryTarget !== region) {
+        if (geometryTarget && geometryTarget !== root) {
+          resize.unobserve(geometryTarget);
+        }
+        resize.observe(region);
+        geometryTarget = region;
       }
-      resize.observe(region);
-      geometryTarget = region;
+      const nextParent = region && region !== root ? region.parentElement : null;
+      if (geometryParentTarget !== nextParent) {
+        if (geometryParentTarget && geometryParentTarget !== root && geometryParentTarget !== geometryTarget) {
+          resize.unobserve(geometryParentTarget);
+        }
+        if (nextParent && nextParent !== root && nextParent !== region) {
+          resize.observe(nextParent);
+        }
+        geometryParentTarget = nextParent;
+      }
     }
     lastArea = { scope: region, width: r.width, height: r.height };
     return lastArea;
@@ -399,7 +413,7 @@ export function installMetroTheme(config) {
 
   const utilityRe = /^(automations|customizations|settings|自动化|自定义|设置)(\s*\d*|\s*skills|\s*app)?$/i;
   const settingsRe = /^(settings|设置)(\s*app)?$/i;
-  const turnCycle = ["1", "2", "4", "3"];
+  const turnCycle = ["1", "2", "3", "4", "5"];
   const footerRe = /give\s*feedback|@|show\s*all/i;
 
   function scanSidebar(fullSidebar) {
@@ -977,6 +991,12 @@ export function installMetroTheme(config) {
       );
       const protectUpdates = [];
       for (const el of root.querySelectorAll(protectSelector)) {
+        if (el.tagName === "CANVAS" || el.tagName === "VIDEO") {
+          unmark(el, "data-agy-metro-protect");
+          unmark(el, "data-agy-metro-dark-code");
+          seen.add(el);
+          continue;
+        }
         const isMarkdownPre =
           el.tagName === "PRE" &&
           !el.closest(".monaco-editor, .cm-editor, .xterm, .integrated-terminal");
@@ -1308,7 +1328,7 @@ export function installMetroTheme(config) {
     }
 
     // Mark top window menu bars & breadcrumb/toolbar strips via explicit tags + pruned shell walk (read before write).
-    const topbarSet = new Set(document.querySelectorAll("header, .titlebar, [role='menubar'], [role='tablist'], nav"));
+    const topbarSet = new Set(document.querySelectorAll("header, .titlebar, [role='menubar'], [role='tablist']"));
     walkPruned(root, skipTopbarSubtree, (el) => {
       if (el.tagName === "DIV") {
         topbarSet.add(el);
@@ -1323,11 +1343,12 @@ export function installMetroTheme(config) {
         bar === patternLayer ||
         bar === style ||
         bar === root ||
+        bar.tagName === "NAV" ||
         bar.hasAttribute("data-agy-metro-urlbar") ||
         bar.closest("[data-agy-metro-sidebar], [data-agy-metro-turn], [data-agy-metro-composer], [role='dialog'], [data-agy-metro-urlbar], [data-agy-metro-aux-pane]") ||
         bar.closest(protectSelector) ||
         bar.querySelector("input, .scroll-mt-4, [role='article'], .surface-composer, textarea") ||
-        bar.parentElement?.closest("[data-agy-metro-topbar]")
+        bar.parentElement?.closest("[data-agy-metro-topbar], [data-main-content-header], [data-side-panel-strip]")
       ) {
         continue;
       }
@@ -1341,7 +1362,7 @@ export function installMetroTheme(config) {
       topbarReads.push({ bar, br, isExplicitBar, hasInteractiveOrText });
     }
     for (const { bar, br, isExplicitBar, hasInteractiveOrText } of topbarReads) {
-      if (bar.parentElement?.closest("[data-agy-metro-topbar]")) continue;
+      if (bar.parentElement?.closest("[data-agy-metro-topbar], [data-main-content-header], [data-side-panel-strip]")) continue;
       const isWindowTitleBar =
         br.top >= -2 &&
         br.top <= 8 &&
@@ -1357,6 +1378,9 @@ export function installMetroTheme(config) {
         hasInteractiveOrText;
       if (isExplicitBar || isWindowTitleBar || isPaneHeaderBar) {
         mark(bar, "data-agy-metro-topbar", "");
+        if (isWindowTitleBar && br.width >= Math.max(320, window.innerWidth * 0.6)) {
+          mark(bar, "data-agy-metro-window-titlebar", "");
+        }
       }
     }
 
@@ -1736,7 +1760,7 @@ export function installMetroTheme(config) {
       pending.compact = false;
       compactSaved();
     }
-    if (pending.geometry && !pending.chrome) {
+    if (pending.geometry) {
       pending.geometry = false;
       updateGeometry();
     }
@@ -1772,7 +1796,24 @@ export function installMetroTheme(config) {
       compactSaved();
     }
     let area = lastArea;
-    if (pending.geometry) {
+    const liveMainBody = document.querySelector("[data-main-content-body]");
+    let needGeomSync =
+      pending.geometry ||
+      (geometryTarget && !geometryTarget.isConnected) ||
+      (liveMainBody && liveMainBody !== geometryTarget && !hasBrowserHole(liveMainBody));
+    if (!needGeomSync && geometryTarget) {
+      const gr = geometryTarget.getBoundingClientRect();
+      if (
+        Number.isNaN(lastGeom.width) ||
+        Math.abs(gr.left - lastGeom.left) >= 1 ||
+        Math.abs(gr.top - lastGeom.top) >= 1 ||
+        Math.abs(gr.width - lastGeom.width) >= 1 ||
+        Math.abs(gr.height - lastGeom.height) >= 1
+      ) {
+        needGeomSync = true;
+      }
+    }
+    if (needGeomSync) {
       pending.geometry = false;
       area = updateGeometry();
     }
@@ -1847,12 +1888,23 @@ export function installMetroTheme(config) {
     return node.matches(protectSelector) || Boolean(node.querySelector?.(protectSelector));
   }
 
+  function scheduleGeometrySettle() {
+    if (!active) return;
+    clearTimeout(geometrySettleTimer);
+    geometrySettleTimer = setTimeout(() => {
+      geometrySettleTimer = null;
+      if (active) {
+        updateGeometry();
+      }
+    }, 320);
+  }
+
   function isLayoutShellMutation(node) {
     if (!node || node.nodeType !== 1 || !node.matches) return false;
     return (
-      node.matches(".agy-sheet, [data-side-panel-body], [data-split-panes], aside, header, [role='tablist'], .bg-sidebar, [data-browser-hole], [data-testid='browser-url-input']") ||
+      node.matches(".agy-sheet, [data-main-content-body], [data-side-panel-body], [data-testid='aux-pane-split'], [data-split-panes], [data-split-sash], [data-pane-id], aside, header, [role='tablist'], .bg-sidebar, [data-browser-hole], [data-testid='browser-url-input']") ||
       node.parentElement === root ||
-      Boolean(node.querySelector?.(".agy-sheet, [data-side-panel-body], aside, header, [role='tablist'], .bg-sidebar, [data-browser-hole], [data-testid='browser-url-input']"))
+      Boolean(node.querySelector?.(".agy-sheet, [data-main-content-body], [data-side-panel-body], [data-testid='aux-pane-split'], [data-split-sash], [data-pane-id], aside, header, [role='tablist'], .bg-sidebar, [data-browser-hole], [data-testid='browser-url-input']"))
     );
   }
 
@@ -1860,9 +1912,12 @@ export function installMetroTheme(config) {
     config = next;
     style.textContent = config.css || "";
     const modeVal = config.mode === "light" ? "light" : "dark";
+    const paletteVal = typeof config.paletteId === "string" ? config.paletteId : "";
     mark(root, "data-agy-metro-chat-mode", config.chatMode === "clean" ? "clean" : "tiled");
     mark(root, "data-agy-metro-mode", modeVal);
     mark(document.documentElement, "data-agy-metro-mode", modeVal);
+    mark(root, "data-agy-metro-palette", paletteVal);
+    mark(document.documentElement, "data-agy-metro-palette", paletteVal);
     layer.style.backgroundColor = config.canvasBg || "transparent";
     patternLayer.style.opacity = String(config.backdropOpacity ?? 0.18);
     patternLayer.style.backgroundImage = config.backdropDataUri
@@ -1875,10 +1930,14 @@ export function installMetroTheme(config) {
     active = false;
     clearFastTimer();
     clearTimeout(heavyTimer);
+    clearTimeout(geometrySettleTimer);
     observer?.disconnect();
     resize?.disconnect();
     if (typeof window.removeEventListener === "function") {
       window.removeEventListener("resize", onWindowResize);
+    }
+    if (typeof root.removeEventListener === "function") {
+      root.removeEventListener("transitionend", onLayoutTransitionEnd, true);
     }
     layer.remove();
     style.remove();
@@ -1896,6 +1955,20 @@ export function installMetroTheme(config) {
     pending.chrome = true;
     scheduleFast();
     scheduleHeavy();
+    scheduleGeometrySettle();
+  }
+
+  function onLayoutTransitionEnd(e) {
+    if (!active) return;
+    const t = e?.target;
+    if (
+      t &&
+      t.nodeType === 1 &&
+      t.matches?.("[data-main-content-body], [data-side-panel-body], [data-testid='aux-pane-split'], [data-split-panes], [data-pane-id], .agy-sheet")
+    ) {
+      pending.geometry = true;
+      scheduleFast();
+    }
   }
 
   document.head.append(style);
@@ -2112,14 +2185,12 @@ export function installMetroTheme(config) {
             if (isLayoutShellMutation(node)) sawShellLayout = true;
             if (hasProtectedNode(node)) sawProtected = true;
           }
-          if (!sawElement) {
-            for (const node of m.removedNodes || []) {
-              if (!node || node.nodeType !== 1 || isTooltipNode(node) || node.tagName === "SVG" || node.tagName === "PATH") {
-                continue;
-              }
-              sawElement = true;
-              if (isLayoutShellMutation(node)) sawShellLayout = true;
+          for (const node of m.removedNodes || []) {
+            if (!node || node.nodeType !== 1 || isTooltipNode(node) || node.tagName === "SVG" || node.tagName === "PATH") {
+              continue;
             }
+            sawElement = true;
+            if (isLayoutShellMutation(node)) sawShellLayout = true;
           }
           if (!sawElement) continue;
 
@@ -2133,6 +2204,7 @@ export function installMetroTheme(config) {
             if (sawProtected) pending.protect = true;
             needFast = true;
             needHeavy = true;
+            scheduleGeometrySettle();
           } else if (chatPaneEl && (chatPaneEl === target || chatPaneEl.contains?.(target) || target.closest?.(".agy-sheet"))) {
             pending.chat = true;
             if (sawProtected) pending.protect = true;
@@ -2165,8 +2237,10 @@ export function installMetroTheme(config) {
         if (t && (t.getAttribute?.("role") === "dialog" || t.closest?.("[role='dialog']"))) {
           sawDialog = true;
         } else {
-          const rect = (geometryTarget || root).getBoundingClientRect();
+          const probe = document.querySelector("[data-main-content-body]") || geometryTarget || root;
+          const rect = probe.getBoundingClientRect();
           if (
+            probe !== geometryTarget ||
             Number.isNaN(lastGeom.width) ||
             Math.abs(rect.width - lastGeom.width) >= 1 ||
             Math.abs(rect.height - lastGeom.height) >= 1 ||
@@ -2186,12 +2260,16 @@ export function installMetroTheme(config) {
         pending.chrome = true;
         scheduleFast();
         scheduleHeavy();
+        scheduleGeometrySettle();
       }
     });
     resize.observe(root);
   }
   if (typeof window.addEventListener === "function") {
     window.addEventListener("resize", onWindowResize);
+  }
+  if (typeof root.addEventListener === "function") {
+    root.addEventListener("transitionend", onLayoutTransitionEnd, true);
   }
 
   update(config);

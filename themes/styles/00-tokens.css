@@ -49,8 +49,8 @@ html.agy-metro-active .dark .agy-inset-shell {
   --sidebar-foreground: var(--metro-text-primary) !important;
   --sidebar-muted: var(--metro-tile-hover-bg) !important;
   --color-sidebar-muted: var(--metro-tile-hover-bg) !important;
-  --sidebar-secondary: var(--metro-tile-active-bg) !important;
-  --color-sidebar-secondary: var(--metro-tile-active-bg) !important;
+  --sidebar-secondary: var(--metro-tile-hover-bg) !important;
+  --color-sidebar-secondary: var(--metro-tile-hover-bg) !important;
   --sidebar-accent: var(--metro-tile-hover-bg) !important;
   --sidebar-accent-foreground: var(--metro-text-primary) !important;
   --sidebar-primary: var(--metro-tile-1) !important;

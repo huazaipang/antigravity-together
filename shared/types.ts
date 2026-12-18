@@ -327,6 +327,8 @@ export interface SuitesResponse {
 export type ThemeBackdropPattern =
   | 'fluent-grid'
   | 'win8-horizon'
+  | 'future-prism'
+  | 'christmas-festive'
   | 'bauhaus-blocks'
   | 'mondrian-grid'
   | 'metro-mosaic'

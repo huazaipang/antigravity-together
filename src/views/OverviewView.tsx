@@ -125,7 +125,7 @@ export function OverviewView({
   const themeEnabled = Boolean(themeState?.settings.enabled);
   const themeApplied = Boolean(themeState?.status.applied);
   const activePalette = themeState?.assembled.palette;
-  const quickPalettes = (themeState?.palettes || []).slice(0, 4);
+  const quickPalettes = (themeState?.palettes || []).slice(0, 5);
 
   const pluginsFaces = [
     <div key="p-stat" className="h-full flex flex-col justify-between">

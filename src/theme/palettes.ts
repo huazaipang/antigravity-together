@@ -5,8 +5,12 @@
  * while preserving the original curated artistic palettes under `art`.
  */
 
+import type { ThemeSettings } from '../../shared/types';
+
 export type ArtPaletteId =
   | 'win10-fluent'
+  | 'future-prism'
+  | 'christmas-festive'
   | 'win10-aero'
   | 'win81-cobalt'
   | 'morandi'
@@ -33,6 +37,22 @@ export const ART_PALETTES: readonly ArtPaletteMeta[] = [
     label: 'Win10 未来暗黑',
     subtitle: '深空黑曜亚克力 · 系统钴蓝与冰青微光边框',
     swatches: ['#0A0D12', '#151C28', '#0078D4', '#38BDF8'],
+  },
+  {
+    id: 'future-prism',
+    group: 'modern',
+    shortLabel: '未来智境',
+    label: '未来智境 · 霓虹棱镜',
+    subtitle: '纯净雪白画布 · 智谱风格蓝紫青粉高饱和渐变',
+    swatches: ['#2563EB', '#7C3AED', '#06B6D4', '#EC4899'],
+  },
+  {
+    id: 'christmas-festive',
+    group: 'modern',
+    shortLabel: '圣诞欢歌',
+    label: '圣诞欢歌 · 冰雪流金',
+    subtitle: '初雪暖白画布 · 圣诞绯红松绿与金色星光',
+    swatches: ['#E11D48', '#059669', '#D97706', '#0284C7'],
   },
   {
     id: 'win10-aero',
@@ -131,6 +151,8 @@ export function mapAtelierToConsolePalette(
   atelierPaletteId: string,
   mode: 'light' | 'dark',
 ): ArtPaletteId {
+  if (atelierPaletteId === 'future-prism-light') return 'future-prism';
+  if (atelierPaletteId === 'christmas-festive-light') return 'christmas-festive';
   if (atelierPaletteId === 'win10-fluent-dark') return 'win10-fluent';
   if (atelierPaletteId === 'win10-fluent-light') return 'win10-aero';
   if (atelierPaletteId === 'win81-cobalt-dark') return 'win81-cobalt';
@@ -140,6 +162,34 @@ export function mapAtelierToConsolePalette(
     return 'bauhaus';
   }
   return 'morandi';
+}
+
+/**
+ * Build an IDE skin preset patch that pairs specialized themes with their bespoke backdrop.
+ */
+export function buildPalettePresetPatch(paletteId: string): Partial<ThemeSettings> {
+  if (paletteId === 'future-prism-light') {
+    return {
+      paletteId,
+      customColors: {},
+      backdropPattern: 'future-prism',
+      backdropOpacity: 24,
+      tileStripeWidth: 3,
+    };
+  }
+  if (paletteId === 'christmas-festive-light') {
+    return {
+      paletteId,
+      customColors: {},
+      backdropPattern: 'christmas-festive',
+      backdropOpacity: 24,
+      tileStripeWidth: 3,
+    };
+  }
+  return {
+    paletteId,
+    customColors: {},
+  };
 }
 
 export function pickTileTone(seed: string, tokens: readonly string[]): string {

@@ -1,18 +1,18 @@
 /* @title 磁贴悬停高光与焦点边框 | @desc 仅提供悬停高光边框与焦点提示，完全保留 Antigravity 原生动画 | @locked false */
 html.agy-metro-active [data-agy-metro-sidebar] :is([data-agy-metro-tile], .agy-sidebar-row):not([data-agy-metro-active-tile]):not([data-selected="true"]):hover:not(:disabled) {
-  background-color: var(--metro-tile-hover-bg) !important;
+  background-color: var(--metro-row-hover-bg, var(--metro-tile-hover-bg)) !important;
   box-shadow:
     inset var(--metro-stripe) 0 0 var(--metro-tile-accent, var(--metro-tile-1)),
-    inset 0 0 0 1px var(--metro-reveal-border) !important;
+    inset 0 0 0 1px var(--metro-row-hover-border, var(--metro-reveal-border)) !important;
 }
 
 html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-utility]:not([data-agy-metro-active-tile]):not([data-selected="true"]):hover:not(:disabled) {
-  background-color: var(--metro-tile-hover-bg) !important;
+  background-color: var(--metro-row-hover-bg, var(--metro-tile-hover-bg)) !important;
   box-shadow: inset 3px 0 0 var(--metro-tile-1) !important;
 }
 
 html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-group]:hover:not(:disabled) {
-  background-color: var(--metro-tile-hover-bg) !important;
+  background-color: var(--metro-row-hover-bg, var(--metro-tile-hover-bg)) !important;
 }
 
 html.agy-metro-active [data-agy-metro-sidebar] [data-agy-metro-hero-tile]:hover:not(:disabled) {
